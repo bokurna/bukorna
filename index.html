@@ -165,20 +165,6 @@
             min-height: calc(100svh - 98px);
             display: grid; grid-template-rows: 1fr auto;
         }
-        .hero-smoke { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-        .ember { position: absolute; z-index: -1; left: 20%; top: 86%; width: min(46vw, 360px); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
-        .ember-core {
-            position: absolute; inset: 0; border-radius: 50%;
-            background: radial-gradient(circle, rgba(255,196,120,0.9) 0, rgba(238,90,36,0.55) 11%, rgba(238,90,36,0.16) 38%, transparent 66%);
-            mix-blend-mode: screen;
-            animation: flicker 3.6s ease-in-out infinite;
-        }
-        @keyframes flicker {
-            0%, 100% { opacity: .82; transform: scale(.96); }
-            30% { opacity: 1; transform: scale(1.04); }
-            55% { opacity: .88; transform: scale(.99); }
-            78% { opacity: .97; transform: scale(1.02); }
-        }
         .hero-main {
             align-self: center;
             width: min(1180px, calc(100% - 2 * var(--gut))); margin-inline: auto;
@@ -352,9 +338,7 @@
             .nav-status { font-size: .72rem; }
             .nav-auth { padding: 6px 10px; max-width: 6.5rem; font-size: .8rem; }
             .hero { min-height: calc(100svh - 92px); }
-            .hero-smoke { opacity: .55; }
             .hero-stats { padding-bottom: 4.5rem; }
-            .ember { left: 16%; top: 80%; }
             .hero-btns .btn-primary, .hero-btns .btn-ghost { flex: 1 1 100%; max-width: 340px; }
             .hero-stats { grid-template-columns: repeat(3, 1fr); }
             .hero-stats li { flex-direction: column; align-items: flex-start; gap: 4px; }
@@ -377,143 +361,30 @@
             html { scroll-behavior: auto; }
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
-    
 
-        /* ===== المبخرة ثلاثية الأبعاد وتجربة بخّر بنفسك ===== */
-        .hero-3d {
-            position: absolute; z-index: 0; left: 0; bottom: 3%;
-            width: min(52%, 620px); height: 84%; display: block;
-            pointer-events: none;
-        }
-        .hero-3d canvas { display: block; width: 100%; height: 100%; }
-        .hero-main, .hero-stats { position: relative; z-index: 2; }
-
-        .lab-sec { background: var(--coal); border-top: 1px solid var(--line); }
-        .lab-layout {
-            display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
-            gap: 2rem; align-items: center; margin-top: clamp(2rem, 4vw, 3rem);
-        }
-        .lab-stage {
-            position: relative; min-height: 440px; overflow: hidden; isolation: isolate;
-            border: 1px solid var(--line); border-radius: 4px;
-            background: radial-gradient(65% 58% at 50% 74%, rgba(238,90,36,.13), transparent 75%),
-                        radial-gradient(70% 65% at 50% 48%, rgba(201,168,76,.07), transparent 80%), var(--coal-2);
-        }
-        #lab-mk { position: absolute; inset: 0; z-index: 1; }
-        #lab-3d { display: block; width: 100%; height: 100%; }
-        #lab-smoke { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
-        .lab-fallback { display: none; position: absolute; inset: 0; pointer-events: none; }
-        #lab-mk.fb .lab-fallback { display: block; }
-        #lab-mk.fb #lab-3d { opacity: 0; }
-        .lab-fb-pot { position: absolute; width: 270px; height: 350px; left: 50%; top: 48%; transform: translate(-50%, -50%); }
-        .lab-fb-body {
-            position: absolute; left: 25px; top: 142px; width: 220px; height: 174px;
-            clip-path: polygon(0 0,100% 0,83% 24%,72% 39%,73% 57%,88% 72%,96% 100%,4% 100%,12% 72%,27% 57%,28% 39%,17% 24%);
-            background: linear-gradient(100deg,#422312 0%,#9a5b31 22%,#b87543 47%,#61351e 75%,#30190f 100%);
-            box-shadow: inset 0 0 18px rgba(20,10,4,.65), 0 22px 35px rgba(0,0,0,.35);
-        }
-        .lab-fb-neck {
-            position: absolute; left: 91px; top: 86px; width: 88px; height: 95px;
-            border-radius: 20px 20px 28px 28px / 12px 12px 34px 34px;
-            background: linear-gradient(90deg,#482615,#a8673b 38%,#b97948 56%,#482514);
-            box-shadow: inset 6px 0 9px rgba(20,8,3,.4), inset -5px 0 8px rgba(20,8,3,.32);
-        }
-        .lab-fb-rim {
-            position: absolute; left: 49px; top: 61px; width: 172px; height: 55px;
-            border: 12px solid #754225; border-radius: 50%;
-            background: radial-gradient(ellipse at center,#17110d 0 55%,#4e2b19 58%,#9a5d35 72%,#3b2115 100%);
-            box-shadow: 0 5px 12px rgba(0,0,0,.55), inset 0 0 10px #080605;
-        }
-        .lab-fb-foot {
-            position: absolute; left: 77px; bottom: 8px; width: 116px; height: 21px;
-            border-radius: 50%; background: linear-gradient(90deg,#351d11,#9b5a31,#3a2012);
-        }
-        .lab-fb-decoration {
-            position: absolute; left: 42px; top: 210px; width: 186px; height: 8px;
-            border-block: 2px solid rgba(38,17,8,.8); opacity: .8;
-        }
-        .lab-fb-decoration::after {
-            content: ''; position: absolute; left: 0; right: 0; top: 9px; height: 4px;
-            background: radial-gradient(circle,rgba(37,16,8,.9) 1.5px,transparent 2px) 0 0/10px 4px repeat-x;
-        }
-        #lab-glow {
-            position: absolute; z-index: 3; left: 50%; top: 17%; width: 190px; height: 100px;
-            transform: translateX(-50%); border-radius: 50%; pointer-events: none; opacity: 0;
-            background: radial-gradient(ellipse,rgba(255,182,83,.75),rgba(238,90,36,.27) 42%,transparent 72%);
-            filter: blur(8px); transition: opacity .6s ease;
-        }
-        #lab-glow.on { opacity: .65; }
-        #lab-glow.lit { opacity: 1; }
-        #lab-coal {
-            display: none; position: absolute; z-index: 4; left: 50%; top: 22%; width: 92px; height: 28px;
-            transform: translateX(-50%); border-radius: 50%;
-            background: radial-gradient(ellipse at 45% 55%,#ffb45c 0 12%,#ed4a18 24%,#29221d 62%,#0d0b09 75%);
-            box-shadow: 0 0 20px rgba(238,90,36,.9);
-        }
-        #lab-coal.on { display: block; }
-        #lab-piece { display: none; position: absolute; z-index: 5; left: 50%; top: 12%; width: 58px; height: 54px; transform: translateX(-50%); }
-        #lab-piece.on { display: block; }
-        #lab-piece svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 9px rgba(238,90,36,.8)); }
-        #lab-piece-s { transform-origin: center; }
-        .lab-puck {
-            position: absolute; z-index: 6; left: 12%; bottom: 28px; width: 62px; height: 48px;
-            border: 2px solid rgba(242,232,213,.22); border-radius: 42% 50% 45% 38%;
-            background: radial-gradient(ellipse at 35% 25%,#81796d 0 7%,#3a3530 24%,#171411 72%);
-            box-shadow: 0 7px 17px rgba(0,0,0,.5), inset 0 2px 4px rgba(255,255,255,.12);
-            cursor: grab; touch-action: none; transition: opacity .25s, transform .25s;
-        }
-        .lab-puck::before, .lab-puck::after { content: ''; position: absolute; border-radius: 50%; background: #d34a1e; opacity: .8; filter: blur(2px); }
-        .lab-puck::before { width: 10px; height: 6px; left: 15px; top: 13px; }
-        .lab-puck::after { width: 7px; height: 5px; right: 12px; bottom: 11px; }
-        .lab-puck.drag { cursor: grabbing; z-index: 9; }
-        .lab-puck.gone { opacity: 0; pointer-events: none; }
-        .lab-hint {
-            position: absolute; z-index: 7; right: 18px; bottom: 22px; max-width: 190px;
-            color: var(--smoke-2); font-size: .82rem; pointer-events: none;
-        }
-        .lab-stage.dragging .lab-hint { opacity: .45; }
-        .lab-caption { color: var(--smoke-2); font-size: .82rem; margin-top: .8rem; text-align: center; }
-        .lab-controls { display: flex; flex-direction: column; gap: 1.2rem; }
-        .lab-steps { list-style: none; display: grid; gap: .65rem; }
-        .lab-steps li {
-            position: relative; padding: .72rem 2.5rem .72rem .9rem; border: 1px solid var(--line);
-            color: var(--smoke-2); font-size: .9rem; border-radius: 3px;
-        }
-        .lab-steps li::before {
-            content: ''; position: absolute; right: 1rem; top: 50%; width: 8px; height: 8px;
-            border: 1px solid var(--line-2); border-radius: 50%; transform: translateY(-50%);
-        }
-        .lab-steps li.now { color: var(--resin-hi); border-color: rgba(201,168,76,.5); background: rgba(201,168,76,.06); }
-        .lab-steps li.now::before { background: var(--resin); border-color: var(--resin); box-shadow: 0 0 0 4px rgba(201,168,76,.12); }
-        .lab-steps li.done { color: var(--wa); }
-        .lab-steps li.done::before { background: var(--wa); border-color: var(--wa); }
-        #lab-status { color: var(--resin-hi); font-weight: 600; font-size: .98rem; min-height: 1.8em; }
-        #lab-info { min-height: 100px; padding: 1rem; border: 1px solid var(--line); background: var(--coal-2); color: var(--smoke); border-radius: 3px; }
-        #lab-info h3 { color: var(--bone); font-family: var(--f-display); font-size: 1.55rem; margin-bottom: .2rem; }
-        #lab-info p { color: var(--smoke-2); font-size: .9rem; }
-        .lab-bar { height: 4px; overflow: hidden; margin-top: .9rem; background: rgba(242,232,213,.12); border-radius: 4px; }
-        .lab-bar i { display: block; width: 0; height: 100%; background: var(--ember); transition: width .12s linear; }
-        .lab-types-title { color: var(--bone); font-weight: 600; margin-bottom: .65rem; }
-        .lab-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-        .lab-chip {
-            background: transparent; color: var(--smoke); border: 1px solid var(--line-2); border-radius: 3px;
-            padding: .55rem .85rem; font: inherit; font-size: .84rem; cursor: pointer; transition: .2s;
-        }
-        .lab-chip:hover, .lab-chip.active { color: var(--coal); background: var(--resin); border-color: var(--resin); }
-        .lab-chips.locked { opacity: .38; pointer-events: none; }
-        .lab-reset { align-self: flex-start; margin-top: .2rem; }
-        @media (max-width: 960px) {
-            .lab-layout { grid-template-columns: 1fr; }
-            .lab-stage { min-height: 400px; }
-        }
-        @media (max-width: 640px) {
-            .hero-3d { left: -8%; bottom: 13%; width: 68%; height: 58%; opacity: .78; }
-            .lab-stage { min-height: 355px; }
-            .lab-fb-pot { transform: translate(-50%,-50%) scale(.86); }
-            .lab-puck { left: 8%; bottom: 22px; width: 54px; height: 43px; }
-            .lab-hint { right: 12px; bottom: 18px; max-width: 160px; font-size: .76rem; }
-        }
-
+        /* ===== المبخرة التفاعلية ===== */
+        .mk-sec { background: var(--coal); }
+        .mk-head .sec-label { display: inline-block; min-width: 8rem; margin-bottom: 1rem; }
+        .mk-head .sec-desc { max-width: 36rem; }
+        .mk-stage { position: relative; margin-top: clamp(1.8rem, 4vw, 2.6rem); display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: radial-gradient(60% 60% at 50% 100%, rgba(238,90,36,0.16), transparent 70%), var(--coal-2); }
+        .mk-view { position: relative; height: clamp(520px, 78vh, 760px); }
+        .mk-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+        .mk-view canvas:active { cursor: grabbing; }
+        .mk-swatches { position: absolute; top: 16px; inset-inline-start: 16px; z-index: 2; display: flex; align-items: center; gap: 8px; font-size: .82rem; color: var(--smoke-2); }
+        .mk-sw { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; background: var(--c); box-shadow: 0 0 0 1px rgba(255,255,255,.3); cursor: pointer; }
+        .mk-sw[aria-pressed="true"] { border-color: var(--resin-hi); }
+        .mk-ui { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 1.2rem 1rem 1.4rem; text-align: center; border-top: 1px solid var(--line); background: rgba(20,16,12,.55); }
+        .mk-dots { display: flex; gap: 6px; }
+        .mk-dot { width: 24px; height: 2px; background: var(--line-2); transition: background .3s; }
+        .mk-dot.on { background: var(--resin); }
+        .mk-hint { color: var(--resin-hi); font-weight: 600; font-size: 1rem; min-height: 1.6em; }
+        .mk-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+        .mk-row[hidden] { display: none; }
+        .mk-stage button:disabled { opacity: .4; cursor: not-allowed; }
+        .mk-chip { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--bone); border: 1px solid var(--line-2); border-radius: 3px; padding: .6rem 1.2rem; font-size: .95rem; font-weight: 500; cursor: pointer; transition: border-color .2s, color .2s; }
+        .mk-chip:not(:disabled):hover { border-color: var(--resin); color: var(--resin-hi); }
+        .mk-chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+        @media (max-width: 700px) { .mk-view { height: 520px; } }
     </style>
 </head>
 <body>
@@ -531,7 +402,6 @@
         </a>
         <ul class="nav-links">
             <li><a href="#products">المنتجات</a></li>
-            <li><a href="#lab">بخّر بنفسك</a></li>
             <li><a href="#how">كيف تطلب؟</a></li>
             <li><a href="#faq">الأسئلة الشائعة</a></li>
         </ul>
@@ -551,9 +421,6 @@
 <main>
 <!-- HERO -->
 <div class="hero">
-    <canvas class="hero-smoke" id="smoke" aria-hidden="true"></canvas>
-    <canvas class="hero-3d" id="hero-3d" aria-label="مبخرة بخورنا الفخارية ثلاثية الأبعاد"></canvas>
-    <div class="ember" id="ember" aria-hidden="true"><div class="ember-core"></div></div>
 
     <div class="hero-main">
         <p class="hero-eyebrow"><i></i>توصيل داخل بريدة</p>
@@ -629,64 +496,6 @@
     </div>
 </section>
 
-
-
-<!-- INTERACTIVE MABKHARA LAB -->
-<section class="sec lab-sec" id="lab">
-    <div class="wrap sec-grid">
-        <p class="sec-label">تجربة تفاعلية</p>
-        <div>
-            <h2 class="sec-title">بخّر بنفسك</h2>
-            <p class="sec-desc">أشعل الفحم، ثم اختر نوع البخور وشاهد التجربة ثلاثية الأبعاد.</p>
-            <div class="lab-layout">
-                <div class="lab-visual-panel">
-                    <div class="lab-stage" id="lab-stage">
-                        <div id="lab-mk">
-                            <canvas id="lab-3d" aria-label="المبخرة الفخارية ثلاثية الأبعاد"></canvas>
-                            <div class="lab-fallback" aria-hidden="true">
-                                <div class="lab-fb-pot">
-                                    <div class="lab-fb-body"></div>
-                                    <div class="lab-fb-neck"></div>
-                                    <div class="lab-fb-rim"></div>
-                                    <div class="lab-fb-decoration"></div>
-                                    <div class="lab-fb-foot"></div>
-                                </div>
-                            </div>
-                            <div id="lab-glow"></div>
-                            <div id="lab-coal"></div>
-                            <div id="lab-piece">
-                                <svg viewBox="0 0 100 90" aria-hidden="true">
-                                    <g id="lab-piece-s">
-                                        <path id="lab-piece-p" d="M50 7 C63 18 76 19 72 38 C88 51 68 80 48 82 C23 84 12 62 25 43 C22 27 39 20 50 7Z" fill="#4a2a14" stroke="#26170e" stroke-width="4"/>
-                                    </g>
-                                </svg>
-                            </div>
-                        </div>
-                        <canvas id="lab-smoke" aria-hidden="true"></canvas>
-                        <div id="lab-puck" class="lab-puck" role="button" tabindex="0" aria-label="اسحب الفحمة إلى المبخرة أو اضغط عليها"></div>
-                        <p id="lab-hint" class="lab-hint">اسحب الفحمة إلى المبخرة (أو اضغط عليها)</p>
-                    </div>
-                    <p class="lab-caption">يمكنك سحب الفحمة بالفأرة أو باللمس، أو الضغط عليها مباشرة.</p>
-                </div>
-                <div class="lab-controls">
-                    <ol id="lab-steps" class="lab-steps">
-                        <li class="now">ضع الفحمة على المبخرة</li>
-                        <li>انتظر حتى يشتعل الفحم</li>
-                        <li>اختر نوع البخور</li>
-                    </ol>
-                    <p id="lab-status" aria-live="polite">ابدأ بوضع الفحمة على المبخرة</p>
-                    <div id="lab-info" aria-live="polite">اختر صنفاً بعد أن يشتعل الفحم.</div>
-                    <div>
-                        <p class="lab-types-title">اختر صنف البخور</p>
-                        <div id="lab-chips" class="lab-chips locked"></div>
-                    </div>
-                    <button type="button" id="lab-reset" class="btn-ghost btn-sm lab-reset">إعادة التجربة</button>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
 <!-- HOW IT WORKS -->
 <section class="sec" id="how">
     <div class="wrap sec-grid">
@@ -753,6 +562,42 @@
         <div class="t-card"><div class="t-stars" aria-label="5 من 5">★★★★★</div><p class="t-text">المبخرة المتنقلة مثالية للسفر. التغليف كان أنيق جداً.</p><div class="t-name">نورة الزهراني</div></div>
         <div class="t-card"><div class="t-stars" aria-label="5 من 5">★★★★★</div><p class="t-text">ريحة العود الكمبودي ما تشبع منها، أنصح فيه كل أحد.</p><div class="t-name">مشعل القحطاني</div></div>
         <div class="t-card"><div class="t-stars" aria-label="5 من 5">★★★★★</div><p class="t-text">خدمة ممتازة ورد سريع. تجربة رائعة من البداية للنهاية.</p><div class="t-name">هيفاء المطيري</div></div>
+    </div>
+</section>
+
+<!-- المبخرة التفاعلية -->
+<section class="sec mk-sec" id="mk">
+    <div class="wrap mk-head">
+        <p class="sec-label">جرّبها بنفسك</p>
+        <h2 class="sec-title">جهّز مبخرتك</h2>
+        <p class="sec-desc">ضع الفحم، أشعله، ثم أضف البخور وشاهد الدخان يتصاعد.</p>
+    </div>
+    <div class="wrap">
+        <div class="mk-stage">
+            <div class="mk-swatches">
+                <span>لون المبخرة</span>
+                <button type="button" class="mk-sw" data-c="black" style="--c:#1b1511" aria-label="أسود" aria-pressed="true"></button>
+                <button type="button" class="mk-sw" data-c="copper" style="--c:#b8693a" aria-label="نحاسي" aria-pressed="false"></button>
+                <button type="button" class="mk-sw" data-c="silver" style="--c:#cfd2d8" aria-label="فضي" aria-pressed="false"></button>
+                <button type="button" class="mk-sw" data-c="gold" style="--c:#caa24a" aria-label="ذهبي" aria-pressed="false"></button>
+            </div>
+            <div class="mk-view" id="mk-view" role="img" aria-label="مبخرة ثلاثية الأبعاد تفاعلية"></div>
+            <div class="mk-ui">
+                <div class="mk-dots" aria-hidden="true"><i class="mk-dot on"></i><i class="mk-dot"></i><i class="mk-dot"></i></div>
+                <p class="mk-hint" id="mk-hint" aria-live="polite"></p>
+                <div class="mk-row" id="mk-g1"><button type="button" class="btn-primary btn-sm" id="mk-coal">ضع الفحم</button></div>
+                <div class="mk-row" id="mk-g2" hidden><button type="button" class="btn-primary btn-sm" id="mk-light" disabled>أشعل الفحم</button></div>
+                <div class="mk-row" id="mk-g3" hidden>
+                    <button type="button" class="mk-chip" data-t="oud" style="--c:#3a2210" disabled><i></i>عود</button>
+                    <button type="button" class="mk-chip" data-t="maroki" style="--c:#6e2f14" disabled><i></i>بخور مروكي</button>
+                    <button type="button" class="mk-chip" data-t="amber" style="--c:#b98530" disabled><i></i>عنبر</button>
+                </div>
+                <div class="mk-row" id="mk-g4" hidden>
+                    <a href="products.html" class="btn-primary btn-sm">تصفح البخور والعود</a>
+                    <button type="button" class="btn-ghost btn-sm" id="mk-reset">ابدأ من جديد</button>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -887,76 +732,343 @@ function toggleFaq(btn) {
     }
 }
 
-/* ===== الدخان: ينبعث من الجمرة ===== */
+</script>
+
+<!-- ===== المبخرة ثلاثية الأبعاد ===== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* =====================================================
+   جرّب المبخرة — فحم ثم إشعال ثم بخور (Three.js)
+===================================================== */
 (function () {
-    var cv = document.getElementById('smoke'), em = document.getElementById('ember');
-    if (!cv || !em || !cv.getContext) return;
-    var ctx = cv.getContext('2d');
-    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var W = 0, H = 0, ex = 0, ey = 0, parts = [], raf = 0, last = 0, visible = true;
+  'use strict';
+  var T = window.THREE, host = document.getElementById('mk-view'), hero = document.getElementById('mk');
+  if (!T || !host || !hero) return;
 
-    var sp = document.createElement('canvas'); sp.width = sp.height = 96;
-    var sx = sp.getContext('2d'), g = sx.createRadialGradient(48, 48, 0, 48, 48, 48);
-    g.addColorStop(0, 'rgba(255,238,210,1)');
-    g.addColorStop(0.35, 'rgba(255,238,210,0.5)');
-    g.addColorStop(1, 'rgba(255,238,210,0)');
-    sx.fillStyle = g; sx.fillRect(0, 0, 96, 96);
+  var renderer;
+  try { renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+  catch (e) { hero.style.display = 'none'; return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  host.appendChild(renderer.domElement);
 
-    function resize() {
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        var r = cv.getBoundingClientRect(), e = em.getBoundingClientRect();
-        W = r.width; H = r.height;
-        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ex = e.left + e.width / 2 - r.left;
-        ey = e.top + e.height / 2 - r.top;
-    }
-    function spawn() {
-        parts.push({
-            x: ex + (Math.random() - 0.5) * 14, age: 0, life: 420 + Math.random() * 240,
-            vy: 0.8 + Math.random() * 0.45, sway: 0.8 + Math.random() * 1.2, ph: Math.random() * 6.28,
-            r0: 10 + Math.random() * 8, grow: 0.06 + Math.random() * 0.05, drift: -(0.05 + Math.random() * 0.18)
-        });
-    }
-    function update(dt) {
-        if (Math.random() < 0.35 * dt) spawn();
-        for (var i = parts.length - 1; i >= 0; i--) {
-            parts[i].age += dt;
-            if (parts[i].age > parts[i].life) parts.splice(i, 1);
-        }
-    }
-    function draw() {
-        ctx.clearRect(0, 0, W, H);
-        ctx.globalCompositeOperation = 'lighter';
-        for (var i = 0; i < parts.length; i++) {
-            var p = parts[i], t = p.age / p.life;
-            var y = ey - p.vy * p.age;
-            var x = p.x + p.drift * p.age + Math.sin(p.age * 0.018 + p.ph) * p.sway * (6 + p.age * 0.09);
-            var r = p.r0 + p.grow * p.age;
-            ctx.globalAlpha = 0.11 * Math.pow(Math.sin(Math.PI * t), 1.6);
-            ctx.drawImage(sp, x - r, y - r, r * 2, r * 2);
-        }
-        ctx.globalAlpha = 1;
-    }
-    function tick(t) {
-        raf = requestAnimationFrame(tick);
-        var dt = Math.min((t - last) / 16.67 || 1, 3); last = t;
-        update(dt); draw();
-    }
-    function start() { if (!raf && !reduce && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } }
-    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  var scene = new T.Scene();
+  var cam = new T.PerspectiveCamera(40, 1.8, .1, 60);
+  function frameCam() {
+    var k = Math.max(1, .8 / cam.aspect), d = 8.6 * k;
+    cam.position.set(0, 2.45 + d * .249, d);
+    cam.lookAt(0, 2.45, 0);
+  }
+  frameCam();
 
-    resize();
-    for (var i = 0; i < 320; i++) update(1);   // تعبئة مسبقة حتى لا يبدأ المشهد فارغاً
-    draw();
-    start();
+  /* ---------- بيئة انعكاس ---------- */
+  var envS = new T.Scene();
+  envS.add(new T.Mesh(new T.BoxGeometry(20, 20, 20), new T.MeshBasicMaterial({ color: 0x0e0905, side: T.BackSide })));
+  function panel(w, h, x, y, z, col, k) {
+    var m = new T.Mesh(new T.PlaneGeometry(w, h),
+      new T.MeshBasicMaterial({ color: new T.Color(col).multiplyScalar(k), side: T.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 1.2, 0); envS.add(m);
+  }
+  panel(6, 4, 5, 6, 4, 0xffe3b4, 5);
+  panel(3, 8, -6, 3, 2, 0xffd08a, 3.5);
+  panel(8, 2, 0, 7, -5, 0xfff1d6, 3);
+  panel(4, 3, 0, -2, 6, 0xee5a24, 1.6);
+  var pm = new T.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(envS, 0.03).texture;
+  pm.dispose();
 
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { resize(); draw(); }, 150); });
-    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
-    if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (en) { visible = en[0].isIntersecting; visible ? start() : stop(); }).observe(cv);
+  scene.add(new T.AmbientLight(0xffe6c0, .15));
+  var key = new T.DirectionalLight(0xffe2b0, 1.6); key.position.set(4, 6, 3); scene.add(key);
+  var rim = new T.DirectionalLight(0xffb060, 1.2); rim.position.set(-5, 3, -3); scene.add(rim);
+  var glow = new T.PointLight(0xff5a1c, 0, 3.4, 2); glow.position.set(0, 1.85, 0); scene.add(glow);
+
+  var mk = new T.Group(); scene.add(mk);
+
+  /* ---------- المبخرة ---------- */
+  var gold = new T.MeshStandardMaterial({ color: 0xcaa24a, metalness: 1, roughness: .26, side: T.DoubleSide });
+  var bright = new T.MeshStandardMaterial({ color: 0xe8c97a, metalness: 1, roughness: .18 });
+  var PAL = {
+    black:  { b: 0x1b1511, t: 0xe8c97a, m: .55, r: .32 },
+    copper: { b: 0xb8693a, t: 0xe6aa7a, m: 1, r: .28 },
+    silver: { b: 0xcfd2d8, t: 0xf4f6f8, m: 1, r: .2 },
+    gold:   { b: 0xcaa24a, t: 0xe8c97a, m: 1, r: .26 }
+  };
+  function paint(n) {
+    var p = PAL[n] || PAL.black;
+    gold.color.setHex(p.b); gold.metalness = p.m; gold.roughness = p.r; bright.color.setHex(p.t);
+  }
+  paint('black');
+  var outer = [[.98, 0], [1.0, .07], [.9, .15], [.55, .27], [.3, .43], [.24, .6], [.35, .75],
+    [.21, .88], [.18, 1.02], [.3, 1.14], [.62, 1.34], [.86, 1.62], [.91, 1.78]]
+    .map(function (v) { return new T.Vector2(v[0], v[1]); });
+  var prof = [new T.Vector2(.001, 0)].concat(new T.SplineCurve(outer).getPoints(140));
+  prof.push(new T.Vector2(.88, 1.815), new T.Vector2(.83, 1.8), new T.Vector2(.79, 1.72),
+    new T.Vector2(.7, 1.58), new T.Vector2(.58, 1.49), new T.Vector2(.001, 1.46));
+  mk.add(new T.Mesh(new T.LatheGeometry(prof, 96), gold));
+  function ring(r, tube, y) {
+    var g = new T.TorusGeometry(r, tube, 16, 96); g.rotateX(Math.PI / 2);
+    var m = new T.Mesh(g, bright); m.position.y = y; mk.add(m);
+  }
+  ring(.875, .03, 1.805); ring(.36, .035, .75); ring(.95, .025, .12); ring(.2, .03, .45); ring(.635, .015, 1.36);
+  var bead = new T.SphereGeometry(.03, 12, 12);
+  for (var i = 0; i < 28; i++) {
+    var a = i / 28 * Math.PI * 2, b = new T.Mesh(bead, bright);
+    b.position.set(Math.cos(a) * .645, 1.36, Math.sin(a) * .645); mk.add(b);
+  }
+  var tray = new T.Mesh(new T.CylinderGeometry(1.32, 1.32, .06, 72),
+    new T.MeshStandardMaterial({ color: 0x2a1c10, metalness: .7, roughness: .4 }));
+  tray.position.y = -.03; mk.add(tray);
+  var trayRim = new T.Mesh(new T.TorusGeometry(1.32, .022, 12, 96).rotateX(Math.PI / 2), bright);
+  mk.add(trayRim);
+
+  var ash = new T.Mesh(new T.CylinderGeometry(.62, .62, .14, 48),
+    new T.MeshStandardMaterial({ color: 0x6d655c, roughness: 1, metalness: 0 }));
+  ash.position.y = 1.55; mk.add(ash);
+
+  /* ---------- مواد وأدوات ---------- */
+  function crackTex() {
+    var c = document.createElement('canvas'); c.width = c.height = 256;
+    var x = c.getContext('2d');
+    x.fillStyle = '#2a0d03'; x.fillRect(0, 0, 256, 256);
+    x.shadowColor = '#ff6a1a'; x.shadowBlur = 8;
+    for (var i = 0; i < 46; i++) {
+      var px = Math.random() * 256, py = Math.random() * 256;
+      x.beginPath(); x.moveTo(px, py);
+      for (var j = 0; j < 5; j++) { px += (Math.random() - .5) * 70; py += (Math.random() - .5) * 70; x.lineTo(px, py); }
+      x.strokeStyle = 'rgba(255,' + (90 + Math.random() * 90 | 0) + ',30,' + (.5 + Math.random() * .5) + ')';
+      x.lineWidth = 1 + Math.random() * 3; x.stroke();
     }
+    var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t;
+  }
+  function rough(g, a, s) {
+    var p = g.attributes.position;
+    for (var i = 0; i < p.count; i++) {
+      var x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      var d = 1 + a * (Math.sin(x * 11 + s) * Math.cos(y * 9 + s * 1.7) + Math.sin(z * 13 + s * .6) * .7);
+      p.setXYZ(i, x * d, y * d, z * d);
+    }
+    g.computeVertexNormals(); return g;
+  }
+  function softTex(rgb) {
+    var c = document.createElement('canvas'); c.width = c.height = 128;
+    var x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(.35, 'rgba(' + rgb + ',.5)'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
+    x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+    return new T.CanvasTexture(c);
+  }
+
+  /* ---------- الفحم ---------- */
+  var tex = crackTex();
+  var coals = [[0, 0, .19], [.3, .12, .16], [-.28, .15, .17], [.1, -.3, .16], [-.17, -.26, .15], [.36, -.2, .13], [-.4, -.05, .13]]
+    .map(function (c, i) {
+      var m = new T.Mesh(rough(new T.DodecahedronGeometry(c[2], 0), .18, i * 3.1),
+        new T.MeshStandardMaterial({ color: 0x17110c, roughness: .92, metalness: 0,
+          emissive: 0xff5a1a, emissiveMap: tex, emissiveIntensity: 0 }));
+      m.scale.y = .65; m.visible = false;
+      m.userData = { x: c[0], z: c[1], rest: 1.67, y: 0, vy: 0, t: 0, state: 'idle', spin: Math.random() + .5 };
+      mk.add(m); return m;
+    });
+
+  /* ---------- قطع البخور ---------- */
+  var TYPES = {
+    oud:    { c: 0x3a2210, tint: 0xfff1dc },
+    maroki: { c: 0x6e2f14, tint: 0xffdfc2 },
+    amber:  { c: 0xb98530, tint: 0xfff0cf }
+  };
+  var SLOTS = [[.04, 1.84, .02, .12], [-.22, 1.79, .12, .1], [.25, 1.77, -.1, .11], [-.08, 1.77, -.26, .09], [.16, 1.8, .24, .09]];
+  var incense = [], tint = 0xfff1dc;
+
+  /* ---------- دخان وشرر ---------- */
+  var smokeTex = softTex('255,238,210'), sparkTex = softTex('255,150,60');
+  var smoke = [], sparks = [];
+  for (var s = 0; s < 80; s++) {
+    var sp = new T.Sprite(new T.SpriteMaterial({ map: smokeTex, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending }));
+    sp.visible = false; sp.userData = { age: 0, life: 1, on: false }; scene.add(sp); smoke.push(sp);
+  }
+  for (var q = 0; q < 40; q++) {
+    var sk = new T.Sprite(new T.SpriteMaterial({ map: sparkTex, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending }));
+    sk.visible = false; sk.userData = { age: 0, life: 1, on: false }; scene.add(sk); sparks.push(sk);
+  }
+  function spawnSmoke() {
+    for (var i = 0; i < smoke.length; i++) {
+      var p = smoke[i], u = p.userData; if (u.on) continue;
+      u.on = true; u.age = 0; u.life = 3.8 + Math.random() * 1.6;
+      u.x = (Math.random() - .5) * .3; u.z = (Math.random() - .5) * .3;
+      u.vy = .5 + Math.random() * .25; u.ph = Math.random() * 6.28; u.drift = (Math.random() - .5) * .12;
+      u.k = .7 + Math.random() * .5;
+      p.material.color.setHex(tint); p.visible = true; return;
+    }
+  }
+  function burst(n, y) {
+    var c = 0;
+    for (var i = 0; i < sparks.length && c < n; i++) {
+      var p = sparks[i], u = p.userData; if (u.on) continue;
+      u.on = true; c++; u.age = 0; u.life = .6 + Math.random() * .6;
+      u.x = (Math.random() - .5) * .8; u.z = (Math.random() - .5) * .8; u.y = y;
+      u.vx = (Math.random() - .5) * .8; u.vy = 1.2 + Math.random() * 1.6; u.vz = (Math.random() - .5) * .8;
+      u.s = .07 + Math.random() * .08; p.visible = true;
+    }
+  }
+
+  /* ---------- الحالة ---------- */
+  var stage = 0, lit = false, heat = 0, ready = false;
+  var $ = function (id) { return document.getElementById(id); };
+  var btnCoal = $('mk-coal'), btnLight = $('mk-light'), hint = $('mk-hint'), btnReset = $('mk-reset');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.mk-chip'));
+  var groups = ['mk-g1', 'mk-g2', 'mk-g3', 'mk-g4'].map($);
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.mk-dot'));
+  function show(list) { groups.forEach(function (g, i) { if (g) g.hidden = list.indexOf(i) < 0; }); }
+  function setStep(n) { dots.forEach(function (d, i) { d.classList.toggle('on', i <= n); }); }
+  function say(t) { if (hint) hint.textContent = t; }
+  function setChips(on) { chips.forEach(function (c) { c.disabled = !on; }); }
+
+  function reset() {
+    stage = 0; lit = false; heat = 0; ready = false; tint = 0xfff1dc;
+    coals.forEach(function (m) { m.visible = false; m.userData.state = 'idle'; m.material.emissiveIntensity = 0; });
+    incense.forEach(function (m) { mk.remove(m); });
+    incense.length = 0;
+    smoke.forEach(function (p) { p.userData.on = false; p.visible = false; });
+    glow.intensity = 0;
+    btnCoal.disabled = false; btnLight.disabled = true; setChips(false);
+    show([0]); setStep(0);
+    say('ضع الفحم داخل المبخرة لتبدأ.');
+  }
+
+  btnCoal.addEventListener('click', function () {
+    if (stage >= 1) return;
+    stage = 1;
+    coals.forEach(function (m, i) {
+      var u = m.userData; u.state = 'wait'; u.t = -i * .14; u.y = 4.3 + Math.random() * 1.2; u.vy = 0;
+    });
+    btnCoal.disabled = true; btnLight.disabled = true; show([1]); setStep(1);
+    say('الفحم في مكانه. أشعله الآن.');
+    setTimeout(function () { if (stage === 1) btnLight.disabled = false; }, 1300);
+  });
+
+  btnLight.addEventListener('click', function () {
+    if (stage !== 1) return;
+    stage = 2; lit = true; btnLight.disabled = true;
+    burst(26, 1.75); show([]);
+    say('الفحم يحمرّ… لحظات.');
+  });
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      if (!ready || incense.length >= SLOTS.length) return;
+      var type = TYPES[c.getAttribute('data-t')] || TYPES.oud, i = incense.length, d = SLOTS[i];
+      var m = new T.Mesh(rough(new T.IcosahedronGeometry(d[3], 1), .22, 7 + i * 2.3),
+        new T.MeshStandardMaterial({ color: type.c, roughness: .5, metalness: .1, emissive: 0xff4a10, emissiveIntensity: 0 }));
+      m.scale.set(1, .75, 1.15); m.rotation.y = i * 1.3;
+      m.userData = { x: d[0], z: d[2], rest: d[1], y: 5 + Math.random(), vy: 0, t: 0, state: 'drop', spin: Math.random() + .5 };
+      m.position.set(d[0], m.userData.y, d[2]); mk.add(m); incense.push(m);
+      tint = type.tint;
+      show([2, 3]);
+      if (incense.length >= SLOTS.length) { setChips(false); say('امتلأت المبخرة. ابدأ من جديد لتجرّب نوعاً آخر.'); }
+      else say('تصاعد الدخان. أضف قطعة أخرى أو جرّب نوعاً مختلفاً.');
+    });
+  });
+  btnReset.addEventListener('click', reset);
+
+  var sws = Array.prototype.slice.call(document.querySelectorAll('.mk-sw'));
+  sws.forEach(function (b) {
+    b.addEventListener('click', function () {
+      paint(b.getAttribute('data-c'));
+      sws.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    });
+  });
+
+  /* ---------- حركة السقوط ---------- */
+  function fall(m, dt, onThud) {
+    var u = m.userData;
+    if (u.state === 'idle' || u.state === 'rest') return;
+    u.t += dt; if (u.t < 0) return;
+    if (!m.visible) { m.visible = true; m.position.set(u.x, u.y, u.z); }
+    u.vy -= 20 * dt; u.y += u.vy * dt;
+    if (u.y <= u.rest) {
+      u.y = u.rest;
+      if (Math.abs(u.vy) > 1.3) { u.vy = -u.vy * .3; if (onThud) onThud(); } else { u.vy = 0; u.state = 'rest'; }
+    }
+    m.position.y = u.y;
+    if (u.state !== 'rest') m.rotation.y += dt * 4 * u.spin;
+  }
+
+  /* ---------- الحلقة ---------- */
+  var rotY = -.4, vel = 0, drag = false, lx = 0, raf = 0, vis = true, last = performance.now(), acc = 0, tt = 0;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function tick(now) {
+    raf = requestAnimationFrame(tick);
+    var dt = Math.min((now - last) / 1000, .05); last = now; tt += dt;
+
+    if (!drag) { rotY += vel; vel *= .94; if (!reduce) rotY += dt * .22; }
+    mk.rotation.y = rotY;
+
+    coals.forEach(function (m) { fall(m, dt); });
+    incense.forEach(function (m) {
+      fall(m, dt, function () { if (lit) burst(8, m.userData.rest); });
+    });
+
+    if (lit && heat < 1) heat = Math.min(1, heat + dt * .34);
+    if (lit && !ready && heat > .85) {
+      ready = true; setStep(2); setChips(true); show([2]);
+      say('الفحم جاهز. اختر نوع البخور.');
+    }
+
+    var f = .85 + .15 * Math.sin(tt * 7.3) * Math.sin(tt * 3.1) + .08 * Math.sin(tt * 13);
+    glow.intensity = heat * 2.4 * f;
+    for (var i = 0; i < coals.length; i++)
+      coals[i].material.emissiveIntensity = heat * (.9 + .45 * Math.sin(tt * 1.9 + i * 1.7) * f);
+    for (var j = 0; j < incense.length; j++) incense[j].material.emissiveIntensity = heat * .35;
+
+    /* دخان */
+    var count = 0; for (var n = 0; n < incense.length; n++) if (incense[n].userData.state === 'rest') count++;
+    var lvl = lit ? heat * (.1 + count * .2) : 0;
+    acc += lvl * 26 * dt;
+    while (acc >= 1) { spawnSmoke(); acc -= 1; }
+    for (var k = 0; k < smoke.length; k++) {
+      var p = smoke[k], u = p.userData; if (!u.on) continue;
+      u.age += dt; var t = u.age / u.life;
+      if (t >= 1) { u.on = false; p.visible = false; continue; }
+      p.position.set(u.x + u.drift * u.age + Math.sin(u.age * 1.3 + u.ph) * (.06 + .2 * t), 1.9 + u.vy * u.age, u.z);
+      var sc = .35 + 1.7 * t; p.scale.set(sc, sc, 1);
+      p.material.opacity = .2 * u.k * Math.pow(Math.sin(Math.PI * t), 1.5);
+    }
+    for (var w = 0; w < sparks.length; w++) {
+      var s2 = sparks[w], v = s2.userData; if (!v.on) continue;
+      v.age += dt; var r = v.age / v.life;
+      if (r >= 1) { v.on = false; s2.visible = false; continue; }
+      v.vy -= 1.5 * dt; v.x += v.vx * dt; v.y += v.vy * dt; v.z += v.vz * dt;
+      s2.position.set(v.x, v.y, v.z); s2.scale.set(v.s, v.s, 1); s2.material.opacity = 1 - r;
+    }
+
+    renderer.render(scene, cam);
+  }
+  function start() { if (!raf && vis && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+  function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+
+  function size() {
+    var w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); frameCam();
+    renderer.render(scene, cam);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(size).observe(host); else { size(); window.addEventListener('resize', size); }
+
+  var cv = renderer.domElement;
+  cv.style.touchAction = 'pan-y';
+  cv.addEventListener('pointerdown', function (e) { drag = true; lx = e.clientX; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', function (e) { if (!drag) return; vel = (e.clientX - lx) * .008; rotY += vel; lx = e.clientX; });
+  function up() { drag = false; }
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  if ('IntersectionObserver' in window)
+    new IntersectionObserver(function (en) { vis = en[0].isIntersecting; vis ? start() : stop(); }).observe(host);
+
+  reset(); size(); start();
 })();
+
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1102,590 +1214,6 @@ if (isIOS && !isStandalone && !localStorage.getItem('pwa-dismissed')) {
         _pwaBanner.style.display = 'flex';
     }, 3500);
 }
-</script>
-<script>
-/* ===== تحميل three.js عند الحاجة (وإلا يظهر الرسم الاحتياطي) ===== */
-var _threeCbs = [], _threeState = 0;
-function withThree(cb) {
-    if (window.THREE) return cb(true);
-    _threeCbs.push(cb);
-    if (_threeState) return;
-    _threeState = 1;
-    var s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-    s.onload = function () { _threeState = 2; _threeCbs.splice(0).forEach(function (f) { f(!!window.THREE); }); };
-    s.onerror = function () { _threeState = 3; _threeCbs.splice(0).forEach(function (f) { f(false); }); };
-    document.head.appendChild(s);
-}
-
-/* ===== ضجيج إجرائي لخامة الفخار ===== */
-function mkRng(seed) {
-    var s = seed >>> 0;
-    return function () {
-        s = (s + 0x6D2B79F5) >>> 0;
-        var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-}
-function mkNoise(seed) {
-    var N = 256, r = mkRng(seed), g = new Float32Array(N * N);
-    for (var i = 0; i < g.length; i++) g[i] = r();
-    return function (x, y, px, py) {            // قابل للتكرار أفقياً وعمودياً
-        var fx = x * px, fy = y * py, ix = Math.floor(fx), iy = Math.floor(fy);
-        var tx = fx - ix, ty = fy - iy; tx = tx * tx * (3 - 2 * tx); ty = ty * ty * (3 - 2 * ty);
-        var x0 = ix % px, x1 = (ix + 1) % px, y0 = iy % py, y1 = (iy + 1) % py;
-        var a = g[(y0 % N) * N + (x0 % N)], b = g[(y0 % N) * N + (x1 % N)];
-        var c = g[(y1 % N) * N + (x0 % N)], d = g[(y1 % N) * N + (x1 % N)];
-        return a + (b - a) * tx + (c - a) * ty + (a - b - c + d) * tx * ty;
-    };
-}
-function mkFbm(n, u, v, px, py) {
-    return n(u, v, px, py) * 0.5 + n(u, v, px * 2, py * 2) * 0.27 + n(u, v, px * 4, py * 4) * 0.15 + n(u, v, px * 8, py * 8) * 0.08;
-}
-function mkCanvas(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
-
-/* ===== قطاع المبخرة (نقاط الخراطة) ===== */
-function mkProfile(THREE) {
-    var V = function (x, y) { return new THREE.Vector2(x, y); };
-    /* مبخرة فخارية أكثر رشاقة: قاعدة متدرجة، عنق طويل، وحوض عميق بجدار واضح */
-    var outer = [
-        V(0.72,0.035),V(0.88,0.07),V(0.96,0.15),V(0.91,0.23),V(0.70,0.34),
-        V(0.49,0.48),V(0.34,0.67),V(0.29,0.91),V(0.31,1.08),V(0.38,1.20),
-        V(0.36,1.31),V(0.34,1.53),V(0.38,1.68),V(0.53,1.82),V(0.78,1.98),
-        V(1.04,2.16),V(1.27,2.38),V(1.43,2.62),V(1.49,2.82),V(1.47,2.91)
-    ];
-    var inner = [V(1.34,2.91),V(1.31,2.78),V(1.22,2.59),V(1.04,2.43),V(0.78,2.34),V(0.42,2.30),V(0.12,2.30)];
-    var pts = [V(0.001,0), V(0.35,0), V(0.65,0)];
-    pts = pts.concat(new THREE.SplineCurve(outer).getPoints(140));
-    var outerEnd = pts.length - 1;
-    pts.push(V(1.43,2.94), V(1.38,2.96), V(1.33,2.94));
-    pts = pts.concat(new THREE.SplineCurve(inner).getPoints(55));
-    pts.push(V(0.001,2.30));
-    return { pts: pts, outerEnd: outerEnd };
-}
-
-/* ===== خامات الفخار والفحم (تُبنى مرة واحدة وتُشارك) ===== */
-var _mkTex = null;
-function mkTextures(THREE, prof) {
-    if (_mkTex) return _mkTex;
-    var pts = prof.pts, n = pts.length, arc = [0], j;
-    for (j = 1; j < n; j++) arc[j] = arc[j - 1] + pts[j].distanceTo(pts[j - 1]);
-    var tot = arc[n - 1];
-    function vOfY(y) { for (var k = 0; k <= prof.outerEnd; k++) if (pts[k].y >= y) return arc[k] / tot; return 1; }
-
-    /* --- الفخار --- */
-    var CW = 768, CH = 768, cc = mkCanvas(CW, CH), bc = mkCanvas(CW, CH);
-    var cx = cc.getContext('2d'), bx = bc.getContext('2d');
-    var cd = cx.createImageData(CW, CH), bd = bx.createImageData(CW, CH);
-    var nz = mkNoise(7), nz2 = mkNoise(31), rnd = mkRng(99);
-    for (var y = 0; y < CH; y++) {
-        var v = 1 - y / CH;
-        for (var x = 0; x < CW; x++) {
-            var u = x / CW, i = (y * CW + x) * 4;
-            var f = mkFbm(nz, u, v, 3, 3);
-            var warp = nz2(u, v, 3, 8);
-            var lines = Math.sin((v * 92 + warp * 3) * 6.2832) * 0.5 + 0.5;       // خطوط الدولاب
-            var s = nz2(u, v, 5, 230);                                              // حبيبات أفقية
-            var t = Math.min(1, Math.max(0, (f - 0.25) / 0.5));
-            var br = (0.93 + 0.10 * lines) * (0.92 + 0.16 * s);
-            var r = (138 + 66 * t) * br, g = (68 + 58 * t) * br, b = (38 + 46 * t) * br;
-            var h = 0.5 + 0.10 * (lines - 0.5) * 2 + (f - 0.5) * 0.35 + (s - 0.5) * 0.25;
-            var q = rnd();
-            if (q < 0.0035) { r *= 0.55; g *= 0.55; b *= 0.55; h -= 0.18; }
-            else if (q < 0.0055) { r = Math.min(255, r * 1.3); g = Math.min(255, g * 1.3); b = Math.min(255, b * 1.3); }
-            cd.data[i] = r; cd.data[i + 1] = g; cd.data[i + 2] = b; cd.data[i + 3] = 255;
-            var hv = Math.max(0, Math.min(1, h)) * 255;
-            bd.data[i] = bd.data[i + 1] = bd.data[i + 2] = hv; bd.data[i + 3] = 255;
-        }
-    }
-    cx.putImageData(cd, 0, 0); bx.putImageData(bd, 0, 0);
-    function Y(vv) { return (1 - vv) * CH; }
-    function hline(yy, w) {
-        cx.strokeStyle = 'rgba(62,30,16,.85)'; cx.lineWidth = w; cx.beginPath(); cx.moveTo(0, Y(vOfY(yy))); cx.lineTo(CW, Y(vOfY(yy))); cx.stroke();
-        bx.strokeStyle = 'rgba(0,0,0,.85)'; bx.lineWidth = w + 1; bx.beginPath(); bx.moveTo(0, Y(vOfY(yy))); bx.lineTo(CW, Y(vOfY(yy))); bx.stroke();
-    }
-    [2.72, 2.67, 2.31, 0.24, 0.19, 1.04, 1.17].forEach(function (yy) { hline(yy, 2.2); });
-    // شريط متعرّج محفور
-    var yA = Y(vOfY(2.37)), yB = Y(vOfY(2.55)), reps = 28;
-    [cx, bx].forEach(function (c2, k) {
-        c2.strokeStyle = k ? 'rgba(0,0,0,.85)' : 'rgba(62,30,16,.9)'; c2.lineWidth = k ? 3 : 2.4; c2.lineJoin = 'round';
-        c2.beginPath();
-        for (var z = 0; z <= reps * 2; z++) { var px = z * CW / (reps * 2), py = z % 2 ? yA : yB; if (!z) c2.moveTo(px, py); else c2.lineTo(px, py); }
-        c2.stroke();
-        // صف نقاط تحت الشريط
-        c2.fillStyle = k ? 'rgba(0,0,0,.85)' : 'rgba(62,30,16,.9)';
-        for (var d = 0; d < 56; d++) { c2.beginPath(); c2.arc((d + 0.5) * CW / 56, Y(vOfY(2.17)), 2.4, 0, 6.2832); c2.fill(); }
-    });
-    var map = new THREE.CanvasTexture(cc), bump = new THREE.CanvasTexture(bc);
-    [map, bump].forEach(function (tx) { tx.wrapS = THREE.RepeatWrapping; tx.anisotropy = 8; });
-    map.encoding = THREE.sRGBEncoding;
-
-    /* --- الفحم: لون رمادي ورماد + عروق متوهجة --- */
-    var KS = 256, kc = mkCanvas(KS, KS), ke = mkCanvas(KS, KS);
-    var kx = kc.getContext('2d'), ex2 = ke.getContext('2d');
-    var kd = kx.createImageData(KS, KS), ed = ex2.createImageData(KS, KS), nk = mkNoise(5), nk2 = mkNoise(77);
-    for (var yy = 0; yy < KS; yy++) for (var xx = 0; xx < KS; xx++) {
-        var uu = xx / KS, vv = yy / KS, ii = (yy * KS + xx) * 4;
-        var ff = mkFbm(nk, uu, vv, 4, 4), ff2 = mkFbm(nk2, uu, vv, 5, 5);
-        var ridge = 1 - Math.abs(2 * mkFbm(nk2, uu, vv, 3, 3) - 1);
-        var vein = Math.pow(Math.max(0, (ridge - 0.80) / 0.20), 1.4);
-        var ash = Math.min(1, Math.max(0, (ff2 - 0.52) / 0.2));
-        var gr = 22 + ff * 34 + ash * 95;
-        kd.data[ii] = gr; kd.data[ii + 1] = gr * 0.97; kd.data[ii + 2] = gr * 0.93; kd.data[ii + 3] = 255;
-        var e = vein * (1 - ash * 0.8);
-        ed.data[ii] = 255 * e; ed.data[ii + 1] = 40 * e + 115 * e * e; ed.data[ii + 2] = 14 * e; ed.data[ii + 3] = 255;
-    }
-    kx.putImageData(kd, 0, 0); ex2.putImageData(ed, 0, 0);
-    var coalMap = new THREE.CanvasTexture(kc), coalEm = new THREE.CanvasTexture(ke);
-    coalMap.encoding = THREE.sRGBEncoding; coalEm.encoding = THREE.sRGBEncoding;
-    [coalMap, coalEm].forEach(function (tx) { tx.wrapS = tx.wrapT = THREE.RepeatWrapping; });
-
-    /* --- هالة دائرية (أرضية + توهج) --- */
-    function radial(stops) {
-        var c = mkCanvas(128, 128), x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
-        stops.forEach(function (s) { g.addColorStop(s[0], s[1]); });
-        x.fillStyle = g; x.fillRect(0, 0, 128, 128);
-        return new THREE.CanvasTexture(c);
-    }
-    var floorAlpha = radial([[0, '#fff'], [0.35, '#bbb'], [0.75, '#222'], [1, '#000']]);
-    var glowTex = radial([[0, 'rgba(255,190,110,1)'], [0.25, 'rgba(255,110,40,.55)'], [0.6, 'rgba(238,90,36,.12)'], [1, 'rgba(238,90,36,0)']]);
-    glowTex.encoding = THREE.sRGBEncoding;
-
-    _mkTex = { arc: arc, tot: tot, map: map, bump: bump, coalMap: coalMap, coalEm: coalEm, floorAlpha: floorAlpha, glowTex: glowTex };
-    return _mkTex;
-}
-
-function mkChunk(THREE, radius, detail, seed) {
-    var g = new THREE.IcosahedronGeometry(radius, detail), p = g.attributes.position, v = new THREE.Vector3();
-    for (var i = 0; i < p.count; i++) {
-        v.fromBufferAttribute(p, i);
-        var k = 1 + 0.22 * Math.sin(v.x * 7.1 + seed) + 0.18 * Math.sin(v.y * 6.3 + seed * 1.7) + 0.16 * Math.sin(v.z * 8.2 + seed * 2.3) + 0.10 * Math.sin((v.x + v.z) * 13 + seed);
-        v.multiplyScalar(k); p.setXYZ(i, v.x, v.y, v.z);
-    }
-    g.computeVertexNormals();
-    return g;
-}
-
-/* ===== المبخرة الفخارية ثلاثية الأبعاد ===== */
-function createMabkhara(THREE, canvas, opt) {
-    opt = opt || {};
-    var renderer;
-    try { renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'low-power' }); }
-    catch (e) { return null; }
-    if (!renderer.getContext()) return null;
-    renderer.setClearColor(0x000000, 0);
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
-    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-    var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
-    var target = new THREE.Vector3(0, 1.6, 0);
-
-    scene.add(new THREE.HemisphereLight(0xffe6cc, 0x2a160c, 0.5));
-    var key = new THREE.DirectionalLight(0xffd8b0, 1.3);
-    key.position.set(-4, 7, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
-    key.shadow.camera.left = -5; key.shadow.camera.right = 5; key.shadow.camera.top = 6; key.shadow.camera.bottom = -3;
-    key.shadow.bias = -0.0006; key.shadow.radius = 4;
-    scene.add(key);
-    var rim = new THREE.DirectionalLight(0xffa868, 0.8); rim.position.set(5, 3.5, -5); scene.add(rim);
-    var fire = new THREE.PointLight(0xff6a24, 0, 9, 2); fire.position.set(0, 2.72, 0); scene.add(fire);
-
-    var prof = mkProfile(THREE), T = mkTextures(THREE, prof), n = prof.pts.length;
-    var pot = new THREE.Group(); scene.add(pot);
-
-    var geo = new THREE.LatheGeometry(prof.pts, 160), uv = geo.attributes.uv;
-    for (var i = 0; i < uv.count; i++) uv.setY(i, T.arc[i % n] / T.tot);
-    var clay = new THREE.MeshStandardMaterial({ map: T.map, bumpMap: T.bump, bumpScale: 0.72, roughness: 0.76, metalness: 0.015 });
-    var body = new THREE.Mesh(geo, clay); body.castShadow = true; body.receiveShadow = true; pot.add(body);
-    /* حليات خراطة دقيقة مدمجة في جسم المبخرة */
-    var trimMat = new THREE.MeshStandardMaterial({ color: 0x70401f, roughness: 0.48, metalness: 0.22 });
-    var highlightMat = new THREE.MeshStandardMaterial({ color: 0xc18a48, roughness: 0.42, metalness: 0.34 });
-    function addRing(radius, y, tube, mat) {
-        var ring = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 10, 120), mat);
-        ring.rotation.x = Math.PI / 2; ring.position.y = y; ring.castShadow = true; pot.add(ring);
-    }
-    addRing(0.91,0.16,0.025,trimMat); addRing(0.84,0.22,0.012,highlightMat);
-    addRing(0.34,1.30,0.018,trimMat); addRing(0.37,1.68,0.012,highlightMat);
-    addRing(1.46,2.84,0.026,trimMat); addRing(1.40,2.91,0.012,highlightMat);
-    addRing(1.12,2.43,0.009,highlightMat);
-
-    var floor = new THREE.Mesh(new THREE.CircleGeometry(4.6, 64),
-        new THREE.MeshStandardMaterial({ color: 0x2a1a10, roughness: 1, transparent: true, alphaMap: T.floorAlpha }));
-    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-
-    /* طبقة رماد طبيعية وفحم متنوع الأحجام مع شقوق جمر واضحة */
-    var ashMat = new THREE.MeshStandardMaterial({ color: 0x625950, roughness: 1, emissive: 0x9c2608, emissiveIntensity: 0 });
-    var ash = new THREE.Mesh(new THREE.CylinderGeometry(0.91, 0.82, 0.075, 64), ashMat);
-    ash.position.y = 2.36; ash.receiveShadow = true; coals.add(ash);
-    var coalGroup = new THREE.Group(); coals.add(coalGroup);
-    var coalDefs = [
-        [-0.56,2.49,0.12,0.34,0.25,0.28,1],[-0.10,2.50,0.48,0.31,0.22,0.26,2],
-        [0.43,2.49,0.25,0.37,0.25,0.29,3],[0.52,2.50,-0.30,0.29,0.21,0.25,4],
-        [-0.35,2.50,-0.42,0.34,0.23,0.28,5],[0.02,2.69,-0.04,0.32,0.23,0.28,6]
-    ];
-    var coalMats = [];
-    coalDefs.forEach(function (c, idx) {
-        var mat = new THREE.MeshStandardMaterial({ color: [0x252321,0x302a25,0x211f1d,0x39302a,0x292522,0x342a23][idx],
-            map: T.coalMap, emissive: 0xff4a16, emissiveMap: T.coalEm, emissiveIntensity: 0, roughness: 0.96 });
-        coalMats.push(mat);
-        var geoCoal = new THREE.DodecahedronGeometry(1, 1), pos = geoCoal.attributes.position;
-        var rand = mkRng(140 + idx * 19), vv = new THREE.Vector3();
-        for (var q = 0; q < pos.count; q++) { vv.fromBufferAttribute(pos,q); vv.multiplyScalar(0.84 + rand()*0.28); pos.setXYZ(q,vv.x,vv.y,vv.z); }
-        geoCoal.computeVertexNormals();
-        var m = new THREE.Mesh(geoCoal, mat);
-        m.position.set(c[0],c[1],c[2]); m.scale.set(c[3],c[4],c[5]);
-        m.rotation.set(c[6]*0.31,c[6]*0.77,c[6]*0.43); m.castShadow = true; m.receiveShadow = true; coalGroup.add(m);
-        /* شقوق متوهجة رفيعة على سطح كل قطعة */
-        var crackMat = new THREE.MeshBasicMaterial({ color: 0xff6425, transparent: true, opacity: 0.72 });
-        var curvePts = [new THREE.Vector3(-0.55,0.12,0.83),new THREE.Vector3(-0.16,0.04,0.91),new THREE.Vector3(0.02,-0.18,0.88),new THREE.Vector3(0.34,-0.28,0.72)];
-        var crack = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(curvePts),18,0.012,5,false),crackMat);
-        crack.scale.set(c[3],c[4],c[5]); crack.rotation.copy(m.rotation); crack.position.copy(m.position); coalGroup.add(crack);
-    });
-    var halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glowTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 }));
-    halo.position.set(0, 2.88, 0.1); halo.scale.set(2.8, 2.8, 1); coals.add(halo);
-    coals.visible = opt.coals !== false;
-
-    /* ثلاث رقائق عود طبيعية بدل كتلة صخرية واحدة */
-    var piece = new THREE.Group(); pot.add(piece);
-    var pieceMat = new THREE.MeshStandardMaterial({ color: 0x4b2815, roughness: 0.88, metalness: 0, emissive: 0x9a2c0b, emissiveIntensity: 0 });
-    var cutMat = new THREE.MeshStandardMaterial({ color: 0x9a6940, roughness: 0.92 });
-    [[0,0,0,0.34,0.10,0.13,0.18],[-0.12,0.035,0.08,0.25,0.075,0.11,-0.42],[0.13,0.07,-0.055,0.22,0.07,0.10,0.62]].forEach(function (d) {
-        var chip = new THREE.Mesh(new THREE.CylinderGeometry(d[4]*0.82,d[4],d[3],9,1),pieceMat);
-        chip.position.set(d[0],d[1],d[2]); chip.rotation.z=d[6]; chip.rotation.x=0.28; chip.castShadow=true; piece.add(chip);
-        var endCap = new THREE.Mesh(new THREE.CircleGeometry(d[4]*0.82,9),cutMat);
-        endCap.rotation.x = -Math.PI/2; endCap.position.set(d[0],d[1]+d[4],d[2]); piece.add(endCap);
-    });
-    piece.visible = false;
-    var pieceS = 1, dropT = 1, burning = false;
-
-    /* الحالة */
-    var glow = opt.glow == null ? 1 : opt.glow, gT = glow, gRate = 1, spin = opt.spin == null ? 0.15 : opt.spin;
-    var raf = 0, last = 0, tt = 0, vis = true;
-
-    function setCam(aspect) {
-        var k = Math.max(1, 0.95 / aspect);
-        camera.position.set(0, target.y + 3.0 * k, 8.8 * k);
-        camera.lookAt(target);
-        camera.aspect = aspect; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-    }
-    function resize() {
-        var w = canvas.clientWidth || 300, h = canvas.clientHeight || 300;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(w, h, false);
-        setCam(w / h);
-    }
-    function frame(now) {
-        var dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; tt += dt;
-        if (glow !== gT) { var step = gRate * dt; glow += Math.max(-step, Math.min(step, gT - glow)); }
-        var fl = 0.9 + 0.1 * Math.sin(tt * 6.1) + 0.05 * Math.sin(tt * 11.7 + 1.3);
-        var g = glow * fl;
-        coalMats.forEach(function (mat, idx) { mat.emissiveIntensity = (1.15 + 0.18 * Math.sin(tt * 5 + idx)) * g; }); ashMat.emissiveIntensity = 0.16 * g;
-        fire.intensity = 3.4 * g; halo.material.opacity = 0.48 * glow * (0.92 + 0.08 * fl);
-        pot.rotation.y += dt * spin;
-        if (piece.visible) {
-            dropT = Math.min(1, dropT + dt / 0.55);
-            var e = 1 - Math.pow(1 - dropT, 3), s = pieceS;
-            piece.position.set(0.02, 2.62 - (1 - s) * 0.12 + (1 - e) * 1.0, 0.0);
-            piece.scale.setScalar(0.82 * s);
-            pieceMat.emissiveIntensity = burning ? 0.42 * g * (1 - 0.5 * (1 - s)) : 0;
-        }
-        renderer.render(scene, camera);
-    }
-    function loop(t) { raf = requestAnimationFrame(loop); frame(t); }
-    function start() { if (opt.still) { frame(performance.now()); return; } if (!raf && vis && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } }
-    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
-
-    resize();
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { resize(); if (opt.still) frame(performance.now()); }, 120); });
-    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
-    if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (en) { vis = en[0].isIntersecting; vis ? start() : stop(); }).observe(canvas);
-    }
-
-    function proj(x, y, z) {
-        var v = new THREE.Vector3(x, y, z).project(camera), r = canvas.getBoundingClientRect();
-        return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height };
-    }
-    return {
-        start: start, stop: stop, resize: resize,
-        origin: function () { return proj(0, 2.82, 0); },
-        bowl: function () { var c = proj(0, 2.55, 0), e = proj(1.35, 2.55, 0); return { x: c.x, y: c.y, r: Math.abs(e.x - c.x) }; },
-        showCoals: function (b) { coals.visible = b; },
-        setGlow: function (v, sec) { gT = v; gRate = 1 / Math.max(0.01, sec || 1); if (!sec) glow = v; },
-        setPiece: function (color) { pieceMat.color.set(color); piece.visible = true; pieceS = 1; dropT = 0; burning = true; },
-        setPieceScale: function (s) { pieceS = s; },
-        hidePiece: function () { piece.visible = false; burning = false; }
-    };
-}
-
-/* ===== محرك الدخان: خيوط متموّجة رفيعة ===== */
-function makeSmoke(o) {
-    var cv = document.getElementById(o.canvas), an = document.getElementById(o.anchor);
-    if (!cv || !an || !cv.getContext) return null;
-    var ctx = cv.getContext('2d'), W = 0, H = 0, ex = 0, ey = 0, parts = [], raf = 0, last = 0, vis = true, T = 0, acc = 0, sprites = {};
-
-    function sprite(t) {
-        var k = t.join(',');
-        if (sprites[k]) return sprites[k];
-        var c = document.createElement('canvas'); c.width = c.height = 64;
-        var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-        g.addColorStop(0, 'rgba(' + k + ',1)');
-        g.addColorStop(0.4, 'rgba(' + k + ',0.45)');
-        g.addColorStop(1, 'rgba(' + k + ',0)');
-        x.fillStyle = g; x.fillRect(0, 0, 64, 64);
-        return (sprites[k] = c);
-    }
-    function resize() {
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        var r = cv.getBoundingClientRect(), pt = o.origin && o.origin();
-        W = r.width; H = r.height;
-        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        if (pt) { ex = pt.x - r.left; ey = pt.y - r.top; }
-        else { var e = an.getBoundingClientRect(); ex = e.left + e.width / 2 - r.left; ey = e.top + e.height * (o.originY || 0.2) - r.top; }
-    }
-    function spawn(s) {
-        var rise = Math.max(ey * 0.94, 80), life = (420 + Math.random() * 180) * (o.lifeScale || 1);
-        parts.push({
-            x: ex + (Math.random() - 0.5) * 4, y: ey, age: 0, life: life, vy: rise / life,
-            ph: Math.random() * 6.283, a: s.alpha, sp: sprite(s.tint),
-            rEnd: (9 + rise * 0.035) * (0.8 + Math.random() * 0.5),
-            amp: Math.min(55, 4 + rise * 0.06), f: 6.283 / Math.max(160, rise * 0.6)
-        });
-    }
-    function update(dt) {
-        T += dt;
-        var s = o.state();
-        var k = Math.max(ey * 0.94, 80) / (510 * (o.lifeScale || 1)) / 1.6;   // كثافة ثابتة لكل بكسل ارتفاع
-        acc += s.rate * k * dt;
-        while (acc >= 1) { acc -= 1; spawn(s); }
-        for (var i = parts.length - 1; i >= 0; i--) {
-            parts[i].age += dt;
-            if (parts[i].age > parts[i].life) parts.splice(i, 1);
-        }
-    }
-    function draw() {
-        ctx.clearRect(0, 0, W, H);
-        ctx.globalCompositeOperation = 'lighter';
-        for (var i = 0; i < parts.length; i++) {
-            var p = parts[i], h = p.age / p.life, y = p.y - p.vy * p.age;
-            var x = p.x + Math.sin(y * p.f + T * 0.02) * p.amp * Math.pow(h, 1.1) + Math.sin(p.age * 0.03 + p.ph) * (1.2 + h * 8);
-            var r = 3 + (p.rEnd - 3) * Math.pow(h, 0.7);
-            var a = p.a * Math.min(1, h * 9) * Math.pow(1 - h, 1.4) * Math.min(1, 9 / r);
-            if (a < 0.002) continue;
-            ctx.globalAlpha = a;
-            ctx.drawImage(p.sp, x - r, y - r, r * 2, r * 2);
-        }
-        ctx.globalAlpha = 1;
-    }
-    function tick(t) {
-        raf = requestAnimationFrame(tick);
-        var dt = Math.min((t - last) / 16.67 || 1, 3); last = t;
-        update(dt); draw();
-    }
-    function start() { if (!raf && vis && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } }
-    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
-    function prefill() { if (o.prefill) { for (var i = 0; i < o.prefill; i++) update(1); draw(); } }
-
-    resize(); prefill();
-    if (!o.still) start();
-
-    var rt;
-    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { resize(); if (o.still) draw(); }, 150); });
-    window.addEventListener('load', function () { resize(); if (o.still) draw(); });
-    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
-    if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (en) { vis = en[0].isIntersecting; vis && !o.still ? start() : stop(); }).observe(cv);
-    }
-    return { resize: resize, restart: function () { parts = []; acc = 0; resize(); prefill(); } };
-}
-
-/* ===== الهيرو ===== */
-var _reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-var _heroMk = null, _heroEmber = document.getElementById('ember');
-var _heroSmoke = makeSmoke({
-    canvas: 'smoke', anchor: 'ember', originY: 0.3, prefill: 600, still: _reduceMotion,
-    origin: function () { return _heroMk ? _heroMk.origin() : null; },
-    state: function () { return { rate: 0.85, alpha: 0.075, tint: [236, 228, 214] }; }
-});
-withThree(function (ok) {
-    var mk = ok ? createMabkhara(THREE, document.getElementById('hero-3d'), { glow: 1, spin: 0.20, still: _reduceMotion }) : null;
-    if (!mk) { _heroEmber.classList.add('fb'); return; }
-    _heroMk = mk; _heroEmber.classList.add('gl'); mk.start();
-    if (_heroSmoke) _heroSmoke.restart();
-});
-
-/* ===== بخّر بنفسك ===== */
-(function () {
-    var stage = document.getElementById('lab-stage');
-    if (!stage) return;
-    var $ = function (id) { return document.getElementById(id); };
-    var box = $('lab-mk'), puck = $('lab-puck'), coal = $('lab-coal'), glow = $('lab-glow'),
-        piece = $('lab-piece'), pieceS = $('lab-piece-s'), pieceP = $('lab-piece-p'),
-        chipsEl = $('lab-chips'), statusEl = $('lab-status'), infoEl = $('lab-info'),
-        hintEl = $('lab-hint'), stepEls = document.querySelectorAll('#lab-steps li'), barI = null, mk = null;
-
-    var DUR = 30000; // مدة احتراق القطعة بالمللي ثانية
-    var TINTS = [[238,222,190],[226,228,238],[240,214,176],[232,232,224],[238,208,200],[222,232,226]];
-    var COLORS = ['#5a3418','#3f2512','#7a4a22','#2e1b0e','#6b3a1a','#4a2a14'];
-    var FALLBACK = [
-        { name: 'بخور مروكي', note: 'رائحة دافئة وثقيلة تملأ المكان' },
-        { name: 'بخور مروكي محسن', note: 'نفس الأصل برائحة أنعم وأثبت' },
-        { name: 'عود هندي فاخر', note: 'خشبي عميق وهادئ' },
-        { name: 'عود فيتنامي طبيعي', note: 'رائحة حلوة ناعمة' },
-        { name: 'عود كمبودي', note: 'رائحة قوية وحضور واضح' },
-        { name: 'عود فراشة محسن', note: 'خفيف ومناسب للمجالس' },
-        { name: 'بخور أرياني', note: 'عطري وثقيل' },
-        { name: 'بخور ملكي', note: 'مزيج فاخر للمناسبات' },
-        { name: 'مسك', note: 'ناعم ودافئ' }
-    ];
-    var types = [], placed = false, lit = false, burning = false, cur = -1, t0 = 0, heatTimer = 0;
-    var dx = 0, dy = 0, sx = 0, sy = 0, dragging = false, moved = false;
-
-    function h(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-    function setStep(n) {
-        for (var i = 0; i < stepEls.length; i++) stepEls[i].className = (i + 1 < n) ? 'done' : (i + 1 === n ? 'now' : '');
-    }
-    function renderChips() {
-        chipsEl.innerHTML = types.map(function (t, i) {
-            return '<button type="button" class="lab-chip" data-i="' + i + '">' + h(t.name) + '</button>';
-        }).join('');
-    }
-    function setTypes(list) { types = list; renderChips(); }
-    function markActive(i) {
-        var all = chipsEl.querySelectorAll('.lab-chip');
-        for (var k = 0; k < all.length; k++) all[k].classList.toggle('active', k === i);
-    }
-    /* موضع فوهة المبخرة على الشاشة ونصف قطرها */
-    function bowl() {
-        if (mk) return mk.bowl();
-        var r = box.getBoundingClientRect();
-        return { x: r.left + r.width / 2, y: r.top + r.height * 0.26, r: r.width * 0.3 };
-    }
-
-    /* ----- وضع الفحمة ----- */
-    function place() {
-        if (placed) return;
-        placed = true; setStep(2); hintEl.textContent = '';
-        var pr = puck.getBoundingClientRect(), b = bowl();
-        var tx = b.x - (pr.left + pr.width / 2), ty = b.y - (pr.top + pr.height / 2);
-        puck.style.transform = 'translate(' + (dx + tx) + 'px,' + (dy + ty) + 'px) scale(.7)';
-        setTimeout(function () { puck.classList.add('gone'); if (mk) mk.showCoals(true); else coal.classList.add('on'); }, 380);
-        setTimeout(function () { if (mk) mk.setGlow(1, 3.6); else glow.classList.add('on'); }, 600);
-        statusEl.textContent = 'الفحم يشتعل… انتظر لحظات';
-        heatTimer = setTimeout(function () {
-            lit = true; if (!mk) glow.classList.add('lit');
-            chipsEl.classList.remove('locked'); setStep(3);
-            statusEl.textContent = 'الفحم جاهز — اختر صنف البخور';
-            infoEl.textContent = 'اضغط على أي صنف لتضعه على الجمر.';
-        }, 4300);
-    }
-    function endDrag() {
-        if (!dragging) return;
-        dragging = false; puck.classList.remove('drag'); stage.classList.remove('dragging');
-        if (!moved) { dx = dy = 0; place(); return; }
-        var pr = puck.getBoundingClientRect(), b = bowl();
-        var ddx = pr.left + pr.width / 2 - b.x, ddy = pr.top + pr.height / 2 - b.y;
-        if (Math.sqrt(ddx * ddx + ddy * ddy) < b.r * 1.35 + 20) place();
-        else { dx = dy = 0; puck.style.transform = ''; }
-    }
-    puck.addEventListener('pointerdown', function (e) {
-        if (placed) return;
-        dragging = true; moved = false; sx = e.clientX; sy = e.clientY; dx = dy = 0;
-        puck.classList.add('drag'); stage.classList.add('dragging');
-        try { puck.setPointerCapture(e.pointerId); } catch (x) {}
-        e.preventDefault();
-    });
-    puck.addEventListener('pointermove', function (e) {
-        if (!dragging) return;
-        dx = e.clientX - sx; dy = e.clientY - sy;
-        if (Math.abs(dx) + Math.abs(dy) > 8) moved = true;
-        puck.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
-    });
-    puck.addEventListener('pointerup', endDrag);
-    puck.addEventListener('pointercancel', function () { moved = true; endDrag(); });
-    puck.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); place(); } });
-
-    /* ----- التبخير ----- */
-    function burn(i) {
-        if (!lit || !types[i]) return;
-        cur = i; var t = types[i], col = COLORS[i % COLORS.length];
-        if (mk) mk.setPiece(col);
-        else {
-            piece.classList.remove('on'); void piece.getBoundingClientRect();
-            pieceP.setAttribute('fill', col); pieceS.style.transform = 'scale(1)'; piece.classList.add('on');
-        }
-        burning = true; t0 = performance.now();
-        markActive(i);
-        infoEl.innerHTML = '<h3>' + h(t.name) + '</h3>' + (t.note ? '<p>' + h(t.note) + '</p>' : '') + '<div class="lab-bar"><i id="lab-bar-i"></i></div>';
-        barI = $('lab-bar-i');
-        statusEl.textContent = 'يتصاعد الدخان… استمتع بالرائحة';
-    }
-    function finish() {
-        burning = false; markActive(-1);
-        if (mk) mk.hidePiece(); else piece.classList.remove('on');
-        if (barI) barI.style.width = '100%';
-        statusEl.textContent = 'انتهى البخور — جرّب صنفاً آخر';
-    }
-    chipsEl.addEventListener('click', function (e) {
-        var b = e.target.closest && e.target.closest('.lab-chip');
-        if (b) burn(parseInt(b.getAttribute('data-i'), 10));
-    });
-
-    function state() {
-        if (burning) {
-            var now = performance.now(), p = Math.min(1, (now - t0) / DUR), s = 1 - 0.8 * p;
-            if (mk) mk.setPieceScale(s); else pieceS.style.transform = 'scale(' + s + ')';
-            if (barI) barI.style.width = (p * 100) + '%';
-            if (p >= 1) finish();
-            else return { rate: Math.min(1, (now - t0) / 1400) * (1 - 0.75 * p * p), alpha: 0.1, tint: TINTS[cur % TINTS.length] };
-        }
-        if (lit) return { rate: 0.06, alpha: 0.05, tint: [200, 198, 192] };
-        if (placed) return { rate: 0.04, alpha: 0.04, tint: [190, 188, 182] };
-        return { rate: 0, alpha: 0, tint: [200, 198, 192] };
-    }
-    var smoke = makeSmoke({
-        canvas: 'lab-smoke', anchor: 'lab-mk', originY: 0.28, lifeScale: 0.7, state: state,
-        origin: function () { return mk ? mk.origin() : null; }
-    });
-    withThree(function (ok) {
-        mk = ok ? createMabkhara(THREE, $('lab-3d'), { glow: 0, coals: false, spin: 0.17 }) : null;
-        if (!mk) { box.classList.add('fb'); return; }
-        box.classList.add('gl'); mk.start();
-        if (smoke) smoke.restart();
-    });
-
-    /* ----- إعادة ----- */
-    $('lab-reset').addEventListener('click', function () {
-        clearTimeout(heatTimer);
-        placed = lit = burning = false; cur = -1; dx = dy = 0;
-        puck.classList.remove('gone'); puck.style.transform = '';
-        if (mk) { mk.showCoals(false); mk.setGlow(0, 0); mk.hidePiece(); }
-        else { coal.classList.remove('on'); glow.classList.remove('on', 'lit'); piece.classList.remove('on'); }
-        chipsEl.classList.add('locked'); markActive(-1); setStep(1);
-        hintEl.textContent = 'اسحب الفحمة إلى المبخرة (أو اضغط عليها)';
-        statusEl.textContent = 'ابدأ بوضع الفحمة على المبخرة';
-        infoEl.textContent = 'اختر صنفاً بعد أن يشتعل الفحم.';
-    });
-
-    /* ----- الأصناف: من جدول المنتجات، وإلا القائمة الاحتياطية ----- */
-    setTypes(FALLBACK);
-    document.addEventListener('DOMContentLoaded', function () {
-        if (!window.supabase) return;
-        try {
-            var sb = window.supabase.createClient(
-                'https://ulaeuhltcsbvceaklobu.supabase.co',
-                'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVsYWV1aGx0Y3NidmNlYWtsb2J1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1MjU1NjEsImV4cCI6MjA5NDEwMTU2MX0.ixR5qANmq5GPE9E6tQZfekyIT5t9zZ3Yuy9euOKeyEY'
-            );
-            sb.from('products').select('name,note,category').eq('in_stock', true)
-                .in('category', ['oud', 'natural']).order('sort_order', { ascending: true }).limit(14)
-                .then(function (r) {
-                    if (r && Array.isArray(r.data) && r.data.length && cur === -1) setTypes(r.data);
-                })
-                .catch(function () {});
-        } catch (e) {}
-    });
-})();
 </script>
 </body>
 </html>
