@@ -377,6 +377,143 @@
             html { scroll-behavior: auto; }
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
+    
+
+        /* ===== المبخرة ثلاثية الأبعاد وتجربة بخّر بنفسك ===== */
+        .hero-3d {
+            position: absolute; z-index: 0; left: 0; bottom: 3%;
+            width: min(52%, 620px); height: 84%; display: block;
+            pointer-events: none;
+        }
+        .hero-3d canvas { display: block; width: 100%; height: 100%; }
+        .hero-main, .hero-stats { position: relative; z-index: 2; }
+
+        .lab-sec { background: var(--coal); border-top: 1px solid var(--line); }
+        .lab-layout {
+            display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+            gap: 2rem; align-items: center; margin-top: clamp(2rem, 4vw, 3rem);
+        }
+        .lab-stage {
+            position: relative; min-height: 440px; overflow: hidden; isolation: isolate;
+            border: 1px solid var(--line); border-radius: 4px;
+            background: radial-gradient(65% 58% at 50% 74%, rgba(238,90,36,.13), transparent 75%),
+                        radial-gradient(70% 65% at 50% 48%, rgba(201,168,76,.07), transparent 80%), var(--coal-2);
+        }
+        #lab-mk { position: absolute; inset: 0; z-index: 1; }
+        #lab-3d { display: block; width: 100%; height: 100%; }
+        #lab-smoke { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+        .lab-fallback { display: none; position: absolute; inset: 0; pointer-events: none; }
+        #lab-mk.fb .lab-fallback { display: block; }
+        #lab-mk.fb #lab-3d { opacity: 0; }
+        .lab-fb-pot { position: absolute; width: 270px; height: 350px; left: 50%; top: 48%; transform: translate(-50%, -50%); }
+        .lab-fb-body {
+            position: absolute; left: 25px; top: 142px; width: 220px; height: 174px;
+            clip-path: polygon(0 0,100% 0,83% 24%,72% 39%,73% 57%,88% 72%,96% 100%,4% 100%,12% 72%,27% 57%,28% 39%,17% 24%);
+            background: linear-gradient(100deg,#422312 0%,#9a5b31 22%,#b87543 47%,#61351e 75%,#30190f 100%);
+            box-shadow: inset 0 0 18px rgba(20,10,4,.65), 0 22px 35px rgba(0,0,0,.35);
+        }
+        .lab-fb-neck {
+            position: absolute; left: 91px; top: 86px; width: 88px; height: 95px;
+            border-radius: 20px 20px 28px 28px / 12px 12px 34px 34px;
+            background: linear-gradient(90deg,#482615,#a8673b 38%,#b97948 56%,#482514);
+            box-shadow: inset 6px 0 9px rgba(20,8,3,.4), inset -5px 0 8px rgba(20,8,3,.32);
+        }
+        .lab-fb-rim {
+            position: absolute; left: 49px; top: 61px; width: 172px; height: 55px;
+            border: 12px solid #754225; border-radius: 50%;
+            background: radial-gradient(ellipse at center,#17110d 0 55%,#4e2b19 58%,#9a5d35 72%,#3b2115 100%);
+            box-shadow: 0 5px 12px rgba(0,0,0,.55), inset 0 0 10px #080605;
+        }
+        .lab-fb-foot {
+            position: absolute; left: 77px; bottom: 8px; width: 116px; height: 21px;
+            border-radius: 50%; background: linear-gradient(90deg,#351d11,#9b5a31,#3a2012);
+        }
+        .lab-fb-decoration {
+            position: absolute; left: 42px; top: 210px; width: 186px; height: 8px;
+            border-block: 2px solid rgba(38,17,8,.8); opacity: .8;
+        }
+        .lab-fb-decoration::after {
+            content: ''; position: absolute; left: 0; right: 0; top: 9px; height: 4px;
+            background: radial-gradient(circle,rgba(37,16,8,.9) 1.5px,transparent 2px) 0 0/10px 4px repeat-x;
+        }
+        #lab-glow {
+            position: absolute; z-index: 3; left: 50%; top: 17%; width: 190px; height: 100px;
+            transform: translateX(-50%); border-radius: 50%; pointer-events: none; opacity: 0;
+            background: radial-gradient(ellipse,rgba(255,182,83,.75),rgba(238,90,36,.27) 42%,transparent 72%);
+            filter: blur(8px); transition: opacity .6s ease;
+        }
+        #lab-glow.on { opacity: .65; }
+        #lab-glow.lit { opacity: 1; }
+        #lab-coal {
+            display: none; position: absolute; z-index: 4; left: 50%; top: 22%; width: 92px; height: 28px;
+            transform: translateX(-50%); border-radius: 50%;
+            background: radial-gradient(ellipse at 45% 55%,#ffb45c 0 12%,#ed4a18 24%,#29221d 62%,#0d0b09 75%);
+            box-shadow: 0 0 20px rgba(238,90,36,.9);
+        }
+        #lab-coal.on { display: block; }
+        #lab-piece { display: none; position: absolute; z-index: 5; left: 50%; top: 12%; width: 58px; height: 54px; transform: translateX(-50%); }
+        #lab-piece.on { display: block; }
+        #lab-piece svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 9px rgba(238,90,36,.8)); }
+        #lab-piece-s { transform-origin: center; }
+        .lab-puck {
+            position: absolute; z-index: 6; left: 12%; bottom: 28px; width: 62px; height: 48px;
+            border: 2px solid rgba(242,232,213,.22); border-radius: 42% 50% 45% 38%;
+            background: radial-gradient(ellipse at 35% 25%,#81796d 0 7%,#3a3530 24%,#171411 72%);
+            box-shadow: 0 7px 17px rgba(0,0,0,.5), inset 0 2px 4px rgba(255,255,255,.12);
+            cursor: grab; touch-action: none; transition: opacity .25s, transform .25s;
+        }
+        .lab-puck::before, .lab-puck::after { content: ''; position: absolute; border-radius: 50%; background: #d34a1e; opacity: .8; filter: blur(2px); }
+        .lab-puck::before { width: 10px; height: 6px; left: 15px; top: 13px; }
+        .lab-puck::after { width: 7px; height: 5px; right: 12px; bottom: 11px; }
+        .lab-puck.drag { cursor: grabbing; z-index: 9; }
+        .lab-puck.gone { opacity: 0; pointer-events: none; }
+        .lab-hint {
+            position: absolute; z-index: 7; right: 18px; bottom: 22px; max-width: 190px;
+            color: var(--smoke-2); font-size: .82rem; pointer-events: none;
+        }
+        .lab-stage.dragging .lab-hint { opacity: .45; }
+        .lab-caption { color: var(--smoke-2); font-size: .82rem; margin-top: .8rem; text-align: center; }
+        .lab-controls { display: flex; flex-direction: column; gap: 1.2rem; }
+        .lab-steps { list-style: none; display: grid; gap: .65rem; }
+        .lab-steps li {
+            position: relative; padding: .72rem 2.5rem .72rem .9rem; border: 1px solid var(--line);
+            color: var(--smoke-2); font-size: .9rem; border-radius: 3px;
+        }
+        .lab-steps li::before {
+            content: ''; position: absolute; right: 1rem; top: 50%; width: 8px; height: 8px;
+            border: 1px solid var(--line-2); border-radius: 50%; transform: translateY(-50%);
+        }
+        .lab-steps li.now { color: var(--resin-hi); border-color: rgba(201,168,76,.5); background: rgba(201,168,76,.06); }
+        .lab-steps li.now::before { background: var(--resin); border-color: var(--resin); box-shadow: 0 0 0 4px rgba(201,168,76,.12); }
+        .lab-steps li.done { color: var(--wa); }
+        .lab-steps li.done::before { background: var(--wa); border-color: var(--wa); }
+        #lab-status { color: var(--resin-hi); font-weight: 600; font-size: .98rem; min-height: 1.8em; }
+        #lab-info { min-height: 100px; padding: 1rem; border: 1px solid var(--line); background: var(--coal-2); color: var(--smoke); border-radius: 3px; }
+        #lab-info h3 { color: var(--bone); font-family: var(--f-display); font-size: 1.55rem; margin-bottom: .2rem; }
+        #lab-info p { color: var(--smoke-2); font-size: .9rem; }
+        .lab-bar { height: 4px; overflow: hidden; margin-top: .9rem; background: rgba(242,232,213,.12); border-radius: 4px; }
+        .lab-bar i { display: block; width: 0; height: 100%; background: var(--ember); transition: width .12s linear; }
+        .lab-types-title { color: var(--bone); font-weight: 600; margin-bottom: .65rem; }
+        .lab-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .lab-chip {
+            background: transparent; color: var(--smoke); border: 1px solid var(--line-2); border-radius: 3px;
+            padding: .55rem .85rem; font: inherit; font-size: .84rem; cursor: pointer; transition: .2s;
+        }
+        .lab-chip:hover, .lab-chip.active { color: var(--coal); background: var(--resin); border-color: var(--resin); }
+        .lab-chips.locked { opacity: .38; pointer-events: none; }
+        .lab-reset { align-self: flex-start; margin-top: .2rem; }
+        @media (max-width: 960px) {
+            .lab-layout { grid-template-columns: 1fr; }
+            .lab-stage { min-height: 400px; }
+        }
+        @media (max-width: 640px) {
+            .hero-3d { left: -8%; bottom: 13%; width: 68%; height: 58%; opacity: .78; }
+            .lab-stage { min-height: 355px; }
+            .lab-fb-pot { transform: translate(-50%,-50%) scale(.86); }
+            .lab-puck { left: 8%; bottom: 22px; width: 54px; height: 43px; }
+            .lab-hint { right: 12px; bottom: 18px; max-width: 160px; font-size: .76rem; }
+        }
+
     </style>
 </head>
 <body>
@@ -394,6 +531,7 @@
         </a>
         <ul class="nav-links">
             <li><a href="#products">المنتجات</a></li>
+            <li><a href="#lab">بخّر بنفسك</a></li>
             <li><a href="#how">كيف تطلب؟</a></li>
             <li><a href="#faq">الأسئلة الشائعة</a></li>
         </ul>
@@ -414,6 +552,7 @@
 <!-- HERO -->
 <div class="hero">
     <canvas class="hero-smoke" id="smoke" aria-hidden="true"></canvas>
+    <canvas class="hero-3d" id="hero-3d" aria-label="مبخرة بخورنا الفخارية ثلاثية الأبعاد"></canvas>
     <div class="ember" id="ember" aria-hidden="true"><div class="ember-core"></div></div>
 
     <div class="hero-main">
@@ -484,6 +623,64 @@
                 <div class="p-grid" id="preview-grid"></div>
                 <div class="products-more">
                     <a href="products.html" class="btn-primary">عرض جميع المنتجات ←</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- INTERACTIVE MABKHARA LAB -->
+<section class="sec lab-sec" id="lab">
+    <div class="wrap sec-grid">
+        <p class="sec-label">تجربة تفاعلية</p>
+        <div>
+            <h2 class="sec-title">بخّر بنفسك</h2>
+            <p class="sec-desc">أشعل الفحم، ثم اختر نوع البخور وشاهد التجربة ثلاثية الأبعاد.</p>
+            <div class="lab-layout">
+                <div class="lab-visual-panel">
+                    <div class="lab-stage" id="lab-stage">
+                        <div id="lab-mk">
+                            <canvas id="lab-3d" aria-label="المبخرة الفخارية ثلاثية الأبعاد"></canvas>
+                            <div class="lab-fallback" aria-hidden="true">
+                                <div class="lab-fb-pot">
+                                    <div class="lab-fb-body"></div>
+                                    <div class="lab-fb-neck"></div>
+                                    <div class="lab-fb-rim"></div>
+                                    <div class="lab-fb-decoration"></div>
+                                    <div class="lab-fb-foot"></div>
+                                </div>
+                            </div>
+                            <div id="lab-glow"></div>
+                            <div id="lab-coal"></div>
+                            <div id="lab-piece">
+                                <svg viewBox="0 0 100 90" aria-hidden="true">
+                                    <g id="lab-piece-s">
+                                        <path id="lab-piece-p" d="M50 7 C63 18 76 19 72 38 C88 51 68 80 48 82 C23 84 12 62 25 43 C22 27 39 20 50 7Z" fill="#4a2a14" stroke="#26170e" stroke-width="4"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <canvas id="lab-smoke" aria-hidden="true"></canvas>
+                        <div id="lab-puck" class="lab-puck" role="button" tabindex="0" aria-label="اسحب الفحمة إلى المبخرة أو اضغط عليها"></div>
+                        <p id="lab-hint" class="lab-hint">اسحب الفحمة إلى المبخرة (أو اضغط عليها)</p>
+                    </div>
+                    <p class="lab-caption">يمكنك سحب الفحمة بالفأرة أو باللمس، أو الضغط عليها مباشرة.</p>
+                </div>
+                <div class="lab-controls">
+                    <ol id="lab-steps" class="lab-steps">
+                        <li class="now">ضع الفحمة على المبخرة</li>
+                        <li>انتظر حتى يشتعل الفحم</li>
+                        <li>اختر نوع البخور</li>
+                    </ol>
+                    <p id="lab-status" aria-live="polite">ابدأ بوضع الفحمة على المبخرة</p>
+                    <div id="lab-info" aria-live="polite">اختر صنفاً بعد أن يشتعل الفحم.</div>
+                    <div>
+                        <p class="lab-types-title">اختر صنف البخور</p>
+                        <div id="lab-chips" class="lab-chips locked"></div>
+                    </div>
+                    <button type="button" id="lab-reset" class="btn-ghost btn-sm lab-reset">إعادة التجربة</button>
                 </div>
             </div>
         </div>
@@ -906,5 +1103,590 @@ if (isIOS && !isStandalone && !localStorage.getItem('pwa-dismissed')) {
     }, 3500);
 }
 </script>
+<script>
+/* ===== تحميل three.js عند الحاجة (وإلا يظهر الرسم الاحتياطي) ===== */
+var _threeCbs = [], _threeState = 0;
+function withThree(cb) {
+    if (window.THREE) return cb(true);
+    _threeCbs.push(cb);
+    if (_threeState) return;
+    _threeState = 1;
+    var s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    s.onload = function () { _threeState = 2; _threeCbs.splice(0).forEach(function (f) { f(!!window.THREE); }); };
+    s.onerror = function () { _threeState = 3; _threeCbs.splice(0).forEach(function (f) { f(false); }); };
+    document.head.appendChild(s);
+}
+
+/* ===== ضجيج إجرائي لخامة الفخار ===== */
+function mkRng(seed) {
+    var s = seed >>> 0;
+    return function () {
+        s = (s + 0x6D2B79F5) >>> 0;
+        var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+function mkNoise(seed) {
+    var N = 256, r = mkRng(seed), g = new Float32Array(N * N);
+    for (var i = 0; i < g.length; i++) g[i] = r();
+    return function (x, y, px, py) {            // قابل للتكرار أفقياً وعمودياً
+        var fx = x * px, fy = y * py, ix = Math.floor(fx), iy = Math.floor(fy);
+        var tx = fx - ix, ty = fy - iy; tx = tx * tx * (3 - 2 * tx); ty = ty * ty * (3 - 2 * ty);
+        var x0 = ix % px, x1 = (ix + 1) % px, y0 = iy % py, y1 = (iy + 1) % py;
+        var a = g[(y0 % N) * N + (x0 % N)], b = g[(y0 % N) * N + (x1 % N)];
+        var c = g[(y1 % N) * N + (x0 % N)], d = g[(y1 % N) * N + (x1 % N)];
+        return a + (b - a) * tx + (c - a) * ty + (a - b - c + d) * tx * ty;
+    };
+}
+function mkFbm(n, u, v, px, py) {
+    return n(u, v, px, py) * 0.5 + n(u, v, px * 2, py * 2) * 0.27 + n(u, v, px * 4, py * 4) * 0.15 + n(u, v, px * 8, py * 8) * 0.08;
+}
+function mkCanvas(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+
+/* ===== قطاع المبخرة (نقاط الخراطة) ===== */
+function mkProfile(THREE) {
+    var V = function (x, y) { return new THREE.Vector2(x, y); };
+    /* مبخرة فخارية أكثر رشاقة: قاعدة متدرجة، عنق طويل، وحوض عميق بجدار واضح */
+    var outer = [
+        V(0.72,0.035),V(0.88,0.07),V(0.96,0.15),V(0.91,0.23),V(0.70,0.34),
+        V(0.49,0.48),V(0.34,0.67),V(0.29,0.91),V(0.31,1.08),V(0.38,1.20),
+        V(0.36,1.31),V(0.34,1.53),V(0.38,1.68),V(0.53,1.82),V(0.78,1.98),
+        V(1.04,2.16),V(1.27,2.38),V(1.43,2.62),V(1.49,2.82),V(1.47,2.91)
+    ];
+    var inner = [V(1.34,2.91),V(1.31,2.78),V(1.22,2.59),V(1.04,2.43),V(0.78,2.34),V(0.42,2.30),V(0.12,2.30)];
+    var pts = [V(0.001,0), V(0.35,0), V(0.65,0)];
+    pts = pts.concat(new THREE.SplineCurve(outer).getPoints(140));
+    var outerEnd = pts.length - 1;
+    pts.push(V(1.43,2.94), V(1.38,2.96), V(1.33,2.94));
+    pts = pts.concat(new THREE.SplineCurve(inner).getPoints(55));
+    pts.push(V(0.001,2.30));
+    return { pts: pts, outerEnd: outerEnd };
+}
+
+/* ===== خامات الفخار والفحم (تُبنى مرة واحدة وتُشارك) ===== */
+var _mkTex = null;
+function mkTextures(THREE, prof) {
+    if (_mkTex) return _mkTex;
+    var pts = prof.pts, n = pts.length, arc = [0], j;
+    for (j = 1; j < n; j++) arc[j] = arc[j - 1] + pts[j].distanceTo(pts[j - 1]);
+    var tot = arc[n - 1];
+    function vOfY(y) { for (var k = 0; k <= prof.outerEnd; k++) if (pts[k].y >= y) return arc[k] / tot; return 1; }
+
+    /* --- الفخار --- */
+    var CW = 768, CH = 768, cc = mkCanvas(CW, CH), bc = mkCanvas(CW, CH);
+    var cx = cc.getContext('2d'), bx = bc.getContext('2d');
+    var cd = cx.createImageData(CW, CH), bd = bx.createImageData(CW, CH);
+    var nz = mkNoise(7), nz2 = mkNoise(31), rnd = mkRng(99);
+    for (var y = 0; y < CH; y++) {
+        var v = 1 - y / CH;
+        for (var x = 0; x < CW; x++) {
+            var u = x / CW, i = (y * CW + x) * 4;
+            var f = mkFbm(nz, u, v, 3, 3);
+            var warp = nz2(u, v, 3, 8);
+            var lines = Math.sin((v * 92 + warp * 3) * 6.2832) * 0.5 + 0.5;       // خطوط الدولاب
+            var s = nz2(u, v, 5, 230);                                              // حبيبات أفقية
+            var t = Math.min(1, Math.max(0, (f - 0.25) / 0.5));
+            var br = (0.93 + 0.10 * lines) * (0.92 + 0.16 * s);
+            var r = (138 + 66 * t) * br, g = (68 + 58 * t) * br, b = (38 + 46 * t) * br;
+            var h = 0.5 + 0.10 * (lines - 0.5) * 2 + (f - 0.5) * 0.35 + (s - 0.5) * 0.25;
+            var q = rnd();
+            if (q < 0.0035) { r *= 0.55; g *= 0.55; b *= 0.55; h -= 0.18; }
+            else if (q < 0.0055) { r = Math.min(255, r * 1.3); g = Math.min(255, g * 1.3); b = Math.min(255, b * 1.3); }
+            cd.data[i] = r; cd.data[i + 1] = g; cd.data[i + 2] = b; cd.data[i + 3] = 255;
+            var hv = Math.max(0, Math.min(1, h)) * 255;
+            bd.data[i] = bd.data[i + 1] = bd.data[i + 2] = hv; bd.data[i + 3] = 255;
+        }
+    }
+    cx.putImageData(cd, 0, 0); bx.putImageData(bd, 0, 0);
+    function Y(vv) { return (1 - vv) * CH; }
+    function hline(yy, w) {
+        cx.strokeStyle = 'rgba(62,30,16,.85)'; cx.lineWidth = w; cx.beginPath(); cx.moveTo(0, Y(vOfY(yy))); cx.lineTo(CW, Y(vOfY(yy))); cx.stroke();
+        bx.strokeStyle = 'rgba(0,0,0,.85)'; bx.lineWidth = w + 1; bx.beginPath(); bx.moveTo(0, Y(vOfY(yy))); bx.lineTo(CW, Y(vOfY(yy))); bx.stroke();
+    }
+    [2.72, 2.67, 2.31, 0.24, 0.19, 1.04, 1.17].forEach(function (yy) { hline(yy, 2.2); });
+    // شريط متعرّج محفور
+    var yA = Y(vOfY(2.37)), yB = Y(vOfY(2.55)), reps = 28;
+    [cx, bx].forEach(function (c2, k) {
+        c2.strokeStyle = k ? 'rgba(0,0,0,.85)' : 'rgba(62,30,16,.9)'; c2.lineWidth = k ? 3 : 2.4; c2.lineJoin = 'round';
+        c2.beginPath();
+        for (var z = 0; z <= reps * 2; z++) { var px = z * CW / (reps * 2), py = z % 2 ? yA : yB; if (!z) c2.moveTo(px, py); else c2.lineTo(px, py); }
+        c2.stroke();
+        // صف نقاط تحت الشريط
+        c2.fillStyle = k ? 'rgba(0,0,0,.85)' : 'rgba(62,30,16,.9)';
+        for (var d = 0; d < 56; d++) { c2.beginPath(); c2.arc((d + 0.5) * CW / 56, Y(vOfY(2.17)), 2.4, 0, 6.2832); c2.fill(); }
+    });
+    var map = new THREE.CanvasTexture(cc), bump = new THREE.CanvasTexture(bc);
+    [map, bump].forEach(function (tx) { tx.wrapS = THREE.RepeatWrapping; tx.anisotropy = 8; });
+    map.encoding = THREE.sRGBEncoding;
+
+    /* --- الفحم: لون رمادي ورماد + عروق متوهجة --- */
+    var KS = 256, kc = mkCanvas(KS, KS), ke = mkCanvas(KS, KS);
+    var kx = kc.getContext('2d'), ex2 = ke.getContext('2d');
+    var kd = kx.createImageData(KS, KS), ed = ex2.createImageData(KS, KS), nk = mkNoise(5), nk2 = mkNoise(77);
+    for (var yy = 0; yy < KS; yy++) for (var xx = 0; xx < KS; xx++) {
+        var uu = xx / KS, vv = yy / KS, ii = (yy * KS + xx) * 4;
+        var ff = mkFbm(nk, uu, vv, 4, 4), ff2 = mkFbm(nk2, uu, vv, 5, 5);
+        var ridge = 1 - Math.abs(2 * mkFbm(nk2, uu, vv, 3, 3) - 1);
+        var vein = Math.pow(Math.max(0, (ridge - 0.80) / 0.20), 1.4);
+        var ash = Math.min(1, Math.max(0, (ff2 - 0.52) / 0.2));
+        var gr = 22 + ff * 34 + ash * 95;
+        kd.data[ii] = gr; kd.data[ii + 1] = gr * 0.97; kd.data[ii + 2] = gr * 0.93; kd.data[ii + 3] = 255;
+        var e = vein * (1 - ash * 0.8);
+        ed.data[ii] = 255 * e; ed.data[ii + 1] = 40 * e + 115 * e * e; ed.data[ii + 2] = 14 * e; ed.data[ii + 3] = 255;
+    }
+    kx.putImageData(kd, 0, 0); ex2.putImageData(ed, 0, 0);
+    var coalMap = new THREE.CanvasTexture(kc), coalEm = new THREE.CanvasTexture(ke);
+    coalMap.encoding = THREE.sRGBEncoding; coalEm.encoding = THREE.sRGBEncoding;
+    [coalMap, coalEm].forEach(function (tx) { tx.wrapS = tx.wrapT = THREE.RepeatWrapping; });
+
+    /* --- هالة دائرية (أرضية + توهج) --- */
+    function radial(stops) {
+        var c = mkCanvas(128, 128), x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+        stops.forEach(function (s) { g.addColorStop(s[0], s[1]); });
+        x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+        return new THREE.CanvasTexture(c);
+    }
+    var floorAlpha = radial([[0, '#fff'], [0.35, '#bbb'], [0.75, '#222'], [1, '#000']]);
+    var glowTex = radial([[0, 'rgba(255,190,110,1)'], [0.25, 'rgba(255,110,40,.55)'], [0.6, 'rgba(238,90,36,.12)'], [1, 'rgba(238,90,36,0)']]);
+    glowTex.encoding = THREE.sRGBEncoding;
+
+    _mkTex = { arc: arc, tot: tot, map: map, bump: bump, coalMap: coalMap, coalEm: coalEm, floorAlpha: floorAlpha, glowTex: glowTex };
+    return _mkTex;
+}
+
+function mkChunk(THREE, radius, detail, seed) {
+    var g = new THREE.IcosahedronGeometry(radius, detail), p = g.attributes.position, v = new THREE.Vector3();
+    for (var i = 0; i < p.count; i++) {
+        v.fromBufferAttribute(p, i);
+        var k = 1 + 0.22 * Math.sin(v.x * 7.1 + seed) + 0.18 * Math.sin(v.y * 6.3 + seed * 1.7) + 0.16 * Math.sin(v.z * 8.2 + seed * 2.3) + 0.10 * Math.sin((v.x + v.z) * 13 + seed);
+        v.multiplyScalar(k); p.setXYZ(i, v.x, v.y, v.z);
+    }
+    g.computeVertexNormals();
+    return g;
+}
+
+/* ===== المبخرة الفخارية ثلاثية الأبعاد ===== */
+function createMabkhara(THREE, canvas, opt) {
+    opt = opt || {};
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'low-power' }); }
+    catch (e) { return null; }
+    if (!renderer.getContext()) return null;
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+    var target = new THREE.Vector3(0, 1.6, 0);
+
+    scene.add(new THREE.HemisphereLight(0xffe6cc, 0x2a160c, 0.5));
+    var key = new THREE.DirectionalLight(0xffd8b0, 1.3);
+    key.position.set(-4, 7, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.left = -5; key.shadow.camera.right = 5; key.shadow.camera.top = 6; key.shadow.camera.bottom = -3;
+    key.shadow.bias = -0.0006; key.shadow.radius = 4;
+    scene.add(key);
+    var rim = new THREE.DirectionalLight(0xffa868, 0.8); rim.position.set(5, 3.5, -5); scene.add(rim);
+    var fire = new THREE.PointLight(0xff6a24, 0, 9, 2); fire.position.set(0, 2.72, 0); scene.add(fire);
+
+    var prof = mkProfile(THREE), T = mkTextures(THREE, prof), n = prof.pts.length;
+    var pot = new THREE.Group(); scene.add(pot);
+
+    var geo = new THREE.LatheGeometry(prof.pts, 160), uv = geo.attributes.uv;
+    for (var i = 0; i < uv.count; i++) uv.setY(i, T.arc[i % n] / T.tot);
+    var clay = new THREE.MeshStandardMaterial({ map: T.map, bumpMap: T.bump, bumpScale: 0.72, roughness: 0.76, metalness: 0.015 });
+    var body = new THREE.Mesh(geo, clay); body.castShadow = true; body.receiveShadow = true; pot.add(body);
+    /* حليات خراطة دقيقة مدمجة في جسم المبخرة */
+    var trimMat = new THREE.MeshStandardMaterial({ color: 0x70401f, roughness: 0.48, metalness: 0.22 });
+    var highlightMat = new THREE.MeshStandardMaterial({ color: 0xc18a48, roughness: 0.42, metalness: 0.34 });
+    function addRing(radius, y, tube, mat) {
+        var ring = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 10, 120), mat);
+        ring.rotation.x = Math.PI / 2; ring.position.y = y; ring.castShadow = true; pot.add(ring);
+    }
+    addRing(0.91,0.16,0.025,trimMat); addRing(0.84,0.22,0.012,highlightMat);
+    addRing(0.34,1.30,0.018,trimMat); addRing(0.37,1.68,0.012,highlightMat);
+    addRing(1.46,2.84,0.026,trimMat); addRing(1.40,2.91,0.012,highlightMat);
+    addRing(1.12,2.43,0.009,highlightMat);
+
+    var floor = new THREE.Mesh(new THREE.CircleGeometry(4.6, 64),
+        new THREE.MeshStandardMaterial({ color: 0x2a1a10, roughness: 1, transparent: true, alphaMap: T.floorAlpha }));
+    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+    /* طبقة رماد طبيعية وفحم متنوع الأحجام مع شقوق جمر واضحة */
+    var ashMat = new THREE.MeshStandardMaterial({ color: 0x625950, roughness: 1, emissive: 0x9c2608, emissiveIntensity: 0 });
+    var ash = new THREE.Mesh(new THREE.CylinderGeometry(0.91, 0.82, 0.075, 64), ashMat);
+    ash.position.y = 2.36; ash.receiveShadow = true; coals.add(ash);
+    var coalGroup = new THREE.Group(); coals.add(coalGroup);
+    var coalDefs = [
+        [-0.56,2.49,0.12,0.34,0.25,0.28,1],[-0.10,2.50,0.48,0.31,0.22,0.26,2],
+        [0.43,2.49,0.25,0.37,0.25,0.29,3],[0.52,2.50,-0.30,0.29,0.21,0.25,4],
+        [-0.35,2.50,-0.42,0.34,0.23,0.28,5],[0.02,2.69,-0.04,0.32,0.23,0.28,6]
+    ];
+    var coalMats = [];
+    coalDefs.forEach(function (c, idx) {
+        var mat = new THREE.MeshStandardMaterial({ color: [0x252321,0x302a25,0x211f1d,0x39302a,0x292522,0x342a23][idx],
+            map: T.coalMap, emissive: 0xff4a16, emissiveMap: T.coalEm, emissiveIntensity: 0, roughness: 0.96 });
+        coalMats.push(mat);
+        var geoCoal = new THREE.DodecahedronGeometry(1, 1), pos = geoCoal.attributes.position;
+        var rand = mkRng(140 + idx * 19), vv = new THREE.Vector3();
+        for (var q = 0; q < pos.count; q++) { vv.fromBufferAttribute(pos,q); vv.multiplyScalar(0.84 + rand()*0.28); pos.setXYZ(q,vv.x,vv.y,vv.z); }
+        geoCoal.computeVertexNormals();
+        var m = new THREE.Mesh(geoCoal, mat);
+        m.position.set(c[0],c[1],c[2]); m.scale.set(c[3],c[4],c[5]);
+        m.rotation.set(c[6]*0.31,c[6]*0.77,c[6]*0.43); m.castShadow = true; m.receiveShadow = true; coalGroup.add(m);
+        /* شقوق متوهجة رفيعة على سطح كل قطعة */
+        var crackMat = new THREE.MeshBasicMaterial({ color: 0xff6425, transparent: true, opacity: 0.72 });
+        var curvePts = [new THREE.Vector3(-0.55,0.12,0.83),new THREE.Vector3(-0.16,0.04,0.91),new THREE.Vector3(0.02,-0.18,0.88),new THREE.Vector3(0.34,-0.28,0.72)];
+        var crack = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(curvePts),18,0.012,5,false),crackMat);
+        crack.scale.set(c[3],c[4],c[5]); crack.rotation.copy(m.rotation); crack.position.copy(m.position); coalGroup.add(crack);
+    });
+    var halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glowTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 }));
+    halo.position.set(0, 2.88, 0.1); halo.scale.set(2.8, 2.8, 1); coals.add(halo);
+    coals.visible = opt.coals !== false;
+
+    /* ثلاث رقائق عود طبيعية بدل كتلة صخرية واحدة */
+    var piece = new THREE.Group(); pot.add(piece);
+    var pieceMat = new THREE.MeshStandardMaterial({ color: 0x4b2815, roughness: 0.88, metalness: 0, emissive: 0x9a2c0b, emissiveIntensity: 0 });
+    var cutMat = new THREE.MeshStandardMaterial({ color: 0x9a6940, roughness: 0.92 });
+    [[0,0,0,0.34,0.10,0.13,0.18],[-0.12,0.035,0.08,0.25,0.075,0.11,-0.42],[0.13,0.07,-0.055,0.22,0.07,0.10,0.62]].forEach(function (d) {
+        var chip = new THREE.Mesh(new THREE.CylinderGeometry(d[4]*0.82,d[4],d[3],9,1),pieceMat);
+        chip.position.set(d[0],d[1],d[2]); chip.rotation.z=d[6]; chip.rotation.x=0.28; chip.castShadow=true; piece.add(chip);
+        var endCap = new THREE.Mesh(new THREE.CircleGeometry(d[4]*0.82,9),cutMat);
+        endCap.rotation.x = -Math.PI/2; endCap.position.set(d[0],d[1]+d[4],d[2]); piece.add(endCap);
+    });
+    piece.visible = false;
+    var pieceS = 1, dropT = 1, burning = false;
+
+    /* الحالة */
+    var glow = opt.glow == null ? 1 : opt.glow, gT = glow, gRate = 1, spin = opt.spin == null ? 0.15 : opt.spin;
+    var raf = 0, last = 0, tt = 0, vis = true;
+
+    function setCam(aspect) {
+        var k = Math.max(1, 0.95 / aspect);
+        camera.position.set(0, target.y + 3.0 * k, 8.8 * k);
+        camera.lookAt(target);
+        camera.aspect = aspect; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    }
+    function resize() {
+        var w = canvas.clientWidth || 300, h = canvas.clientHeight || 300;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        setCam(w / h);
+    }
+    function frame(now) {
+        var dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; tt += dt;
+        if (glow !== gT) { var step = gRate * dt; glow += Math.max(-step, Math.min(step, gT - glow)); }
+        var fl = 0.9 + 0.1 * Math.sin(tt * 6.1) + 0.05 * Math.sin(tt * 11.7 + 1.3);
+        var g = glow * fl;
+        coalMats.forEach(function (mat, idx) { mat.emissiveIntensity = (1.15 + 0.18 * Math.sin(tt * 5 + idx)) * g; }); ashMat.emissiveIntensity = 0.16 * g;
+        fire.intensity = 3.4 * g; halo.material.opacity = 0.48 * glow * (0.92 + 0.08 * fl);
+        pot.rotation.y += dt * spin;
+        if (piece.visible) {
+            dropT = Math.min(1, dropT + dt / 0.55);
+            var e = 1 - Math.pow(1 - dropT, 3), s = pieceS;
+            piece.position.set(0.02, 2.62 - (1 - s) * 0.12 + (1 - e) * 1.0, 0.0);
+            piece.scale.setScalar(0.82 * s);
+            pieceMat.emissiveIntensity = burning ? 0.42 * g * (1 - 0.5 * (1 - s)) : 0;
+        }
+        renderer.render(scene, camera);
+    }
+    function loop(t) { raf = requestAnimationFrame(loop); frame(t); }
+    function start() { if (opt.still) { frame(performance.now()); return; } if (!raf && vis && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+
+    resize();
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { resize(); if (opt.still) frame(performance.now()); }, 120); });
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) { vis = en[0].isIntersecting; vis ? start() : stop(); }).observe(canvas);
+    }
+
+    function proj(x, y, z) {
+        var v = new THREE.Vector3(x, y, z).project(camera), r = canvas.getBoundingClientRect();
+        return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height };
+    }
+    return {
+        start: start, stop: stop, resize: resize,
+        origin: function () { return proj(0, 2.82, 0); },
+        bowl: function () { var c = proj(0, 2.55, 0), e = proj(1.35, 2.55, 0); return { x: c.x, y: c.y, r: Math.abs(e.x - c.x) }; },
+        showCoals: function (b) { coals.visible = b; },
+        setGlow: function (v, sec) { gT = v; gRate = 1 / Math.max(0.01, sec || 1); if (!sec) glow = v; },
+        setPiece: function (color) { pieceMat.color.set(color); piece.visible = true; pieceS = 1; dropT = 0; burning = true; },
+        setPieceScale: function (s) { pieceS = s; },
+        hidePiece: function () { piece.visible = false; burning = false; }
+    };
+}
+
+/* ===== محرك الدخان: خيوط متموّجة رفيعة ===== */
+function makeSmoke(o) {
+    var cv = document.getElementById(o.canvas), an = document.getElementById(o.anchor);
+    if (!cv || !an || !cv.getContext) return null;
+    var ctx = cv.getContext('2d'), W = 0, H = 0, ex = 0, ey = 0, parts = [], raf = 0, last = 0, vis = true, T = 0, acc = 0, sprites = {};
+
+    function sprite(t) {
+        var k = t.join(',');
+        if (sprites[k]) return sprites[k];
+        var c = document.createElement('canvas'); c.width = c.height = 64;
+        var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+        g.addColorStop(0, 'rgba(' + k + ',1)');
+        g.addColorStop(0.4, 'rgba(' + k + ',0.45)');
+        g.addColorStop(1, 'rgba(' + k + ',0)');
+        x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+        return (sprites[k] = c);
+    }
+    function resize() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var r = cv.getBoundingClientRect(), pt = o.origin && o.origin();
+        W = r.width; H = r.height;
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (pt) { ex = pt.x - r.left; ey = pt.y - r.top; }
+        else { var e = an.getBoundingClientRect(); ex = e.left + e.width / 2 - r.left; ey = e.top + e.height * (o.originY || 0.2) - r.top; }
+    }
+    function spawn(s) {
+        var rise = Math.max(ey * 0.94, 80), life = (420 + Math.random() * 180) * (o.lifeScale || 1);
+        parts.push({
+            x: ex + (Math.random() - 0.5) * 4, y: ey, age: 0, life: life, vy: rise / life,
+            ph: Math.random() * 6.283, a: s.alpha, sp: sprite(s.tint),
+            rEnd: (9 + rise * 0.035) * (0.8 + Math.random() * 0.5),
+            amp: Math.min(55, 4 + rise * 0.06), f: 6.283 / Math.max(160, rise * 0.6)
+        });
+    }
+    function update(dt) {
+        T += dt;
+        var s = o.state();
+        var k = Math.max(ey * 0.94, 80) / (510 * (o.lifeScale || 1)) / 1.6;   // كثافة ثابتة لكل بكسل ارتفاع
+        acc += s.rate * k * dt;
+        while (acc >= 1) { acc -= 1; spawn(s); }
+        for (var i = parts.length - 1; i >= 0; i--) {
+            parts[i].age += dt;
+            if (parts[i].age > parts[i].life) parts.splice(i, 1);
+        }
+    }
+    function draw() {
+        ctx.clearRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'lighter';
+        for (var i = 0; i < parts.length; i++) {
+            var p = parts[i], h = p.age / p.life, y = p.y - p.vy * p.age;
+            var x = p.x + Math.sin(y * p.f + T * 0.02) * p.amp * Math.pow(h, 1.1) + Math.sin(p.age * 0.03 + p.ph) * (1.2 + h * 8);
+            var r = 3 + (p.rEnd - 3) * Math.pow(h, 0.7);
+            var a = p.a * Math.min(1, h * 9) * Math.pow(1 - h, 1.4) * Math.min(1, 9 / r);
+            if (a < 0.002) continue;
+            ctx.globalAlpha = a;
+            ctx.drawImage(p.sp, x - r, y - r, r * 2, r * 2);
+        }
+        ctx.globalAlpha = 1;
+    }
+    function tick(t) {
+        raf = requestAnimationFrame(tick);
+        var dt = Math.min((t - last) / 16.67 || 1, 3); last = t;
+        update(dt); draw();
+    }
+    function start() { if (!raf && vis && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    function prefill() { if (o.prefill) { for (var i = 0; i < o.prefill; i++) update(1); draw(); } }
+
+    resize(); prefill();
+    if (!o.still) start();
+
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { resize(); if (o.still) draw(); }, 150); });
+    window.addEventListener('load', function () { resize(); if (o.still) draw(); });
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) { vis = en[0].isIntersecting; vis && !o.still ? start() : stop(); }).observe(cv);
+    }
+    return { resize: resize, restart: function () { parts = []; acc = 0; resize(); prefill(); } };
+}
+
+/* ===== الهيرو ===== */
+var _reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var _heroMk = null, _heroEmber = document.getElementById('ember');
+var _heroSmoke = makeSmoke({
+    canvas: 'smoke', anchor: 'ember', originY: 0.3, prefill: 600, still: _reduceMotion,
+    origin: function () { return _heroMk ? _heroMk.origin() : null; },
+    state: function () { return { rate: 0.85, alpha: 0.075, tint: [236, 228, 214] }; }
+});
+withThree(function (ok) {
+    var mk = ok ? createMabkhara(THREE, document.getElementById('hero-3d'), { glow: 1, spin: 0.20, still: _reduceMotion }) : null;
+    if (!mk) { _heroEmber.classList.add('fb'); return; }
+    _heroMk = mk; _heroEmber.classList.add('gl'); mk.start();
+    if (_heroSmoke) _heroSmoke.restart();
+});
+
+/* ===== بخّر بنفسك ===== */
+(function () {
+    var stage = document.getElementById('lab-stage');
+    if (!stage) return;
+    var $ = function (id) { return document.getElementById(id); };
+    var box = $('lab-mk'), puck = $('lab-puck'), coal = $('lab-coal'), glow = $('lab-glow'),
+        piece = $('lab-piece'), pieceS = $('lab-piece-s'), pieceP = $('lab-piece-p'),
+        chipsEl = $('lab-chips'), statusEl = $('lab-status'), infoEl = $('lab-info'),
+        hintEl = $('lab-hint'), stepEls = document.querySelectorAll('#lab-steps li'), barI = null, mk = null;
+
+    var DUR = 30000; // مدة احتراق القطعة بالمللي ثانية
+    var TINTS = [[238,222,190],[226,228,238],[240,214,176],[232,232,224],[238,208,200],[222,232,226]];
+    var COLORS = ['#5a3418','#3f2512','#7a4a22','#2e1b0e','#6b3a1a','#4a2a14'];
+    var FALLBACK = [
+        { name: 'بخور مروكي', note: 'رائحة دافئة وثقيلة تملأ المكان' },
+        { name: 'بخور مروكي محسن', note: 'نفس الأصل برائحة أنعم وأثبت' },
+        { name: 'عود هندي فاخر', note: 'خشبي عميق وهادئ' },
+        { name: 'عود فيتنامي طبيعي', note: 'رائحة حلوة ناعمة' },
+        { name: 'عود كمبودي', note: 'رائحة قوية وحضور واضح' },
+        { name: 'عود فراشة محسن', note: 'خفيف ومناسب للمجالس' },
+        { name: 'بخور أرياني', note: 'عطري وثقيل' },
+        { name: 'بخور ملكي', note: 'مزيج فاخر للمناسبات' },
+        { name: 'مسك', note: 'ناعم ودافئ' }
+    ];
+    var types = [], placed = false, lit = false, burning = false, cur = -1, t0 = 0, heatTimer = 0;
+    var dx = 0, dy = 0, sx = 0, sy = 0, dragging = false, moved = false;
+
+    function h(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function setStep(n) {
+        for (var i = 0; i < stepEls.length; i++) stepEls[i].className = (i + 1 < n) ? 'done' : (i + 1 === n ? 'now' : '');
+    }
+    function renderChips() {
+        chipsEl.innerHTML = types.map(function (t, i) {
+            return '<button type="button" class="lab-chip" data-i="' + i + '">' + h(t.name) + '</button>';
+        }).join('');
+    }
+    function setTypes(list) { types = list; renderChips(); }
+    function markActive(i) {
+        var all = chipsEl.querySelectorAll('.lab-chip');
+        for (var k = 0; k < all.length; k++) all[k].classList.toggle('active', k === i);
+    }
+    /* موضع فوهة المبخرة على الشاشة ونصف قطرها */
+    function bowl() {
+        if (mk) return mk.bowl();
+        var r = box.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height * 0.26, r: r.width * 0.3 };
+    }
+
+    /* ----- وضع الفحمة ----- */
+    function place() {
+        if (placed) return;
+        placed = true; setStep(2); hintEl.textContent = '';
+        var pr = puck.getBoundingClientRect(), b = bowl();
+        var tx = b.x - (pr.left + pr.width / 2), ty = b.y - (pr.top + pr.height / 2);
+        puck.style.transform = 'translate(' + (dx + tx) + 'px,' + (dy + ty) + 'px) scale(.7)';
+        setTimeout(function () { puck.classList.add('gone'); if (mk) mk.showCoals(true); else coal.classList.add('on'); }, 380);
+        setTimeout(function () { if (mk) mk.setGlow(1, 3.6); else glow.classList.add('on'); }, 600);
+        statusEl.textContent = 'الفحم يشتعل… انتظر لحظات';
+        heatTimer = setTimeout(function () {
+            lit = true; if (!mk) glow.classList.add('lit');
+            chipsEl.classList.remove('locked'); setStep(3);
+            statusEl.textContent = 'الفحم جاهز — اختر صنف البخور';
+            infoEl.textContent = 'اضغط على أي صنف لتضعه على الجمر.';
+        }, 4300);
+    }
+    function endDrag() {
+        if (!dragging) return;
+        dragging = false; puck.classList.remove('drag'); stage.classList.remove('dragging');
+        if (!moved) { dx = dy = 0; place(); return; }
+        var pr = puck.getBoundingClientRect(), b = bowl();
+        var ddx = pr.left + pr.width / 2 - b.x, ddy = pr.top + pr.height / 2 - b.y;
+        if (Math.sqrt(ddx * ddx + ddy * ddy) < b.r * 1.35 + 20) place();
+        else { dx = dy = 0; puck.style.transform = ''; }
+    }
+    puck.addEventListener('pointerdown', function (e) {
+        if (placed) return;
+        dragging = true; moved = false; sx = e.clientX; sy = e.clientY; dx = dy = 0;
+        puck.classList.add('drag'); stage.classList.add('dragging');
+        try { puck.setPointerCapture(e.pointerId); } catch (x) {}
+        e.preventDefault();
+    });
+    puck.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        dx = e.clientX - sx; dy = e.clientY - sy;
+        if (Math.abs(dx) + Math.abs(dy) > 8) moved = true;
+        puck.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+    });
+    puck.addEventListener('pointerup', endDrag);
+    puck.addEventListener('pointercancel', function () { moved = true; endDrag(); });
+    puck.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); place(); } });
+
+    /* ----- التبخير ----- */
+    function burn(i) {
+        if (!lit || !types[i]) return;
+        cur = i; var t = types[i], col = COLORS[i % COLORS.length];
+        if (mk) mk.setPiece(col);
+        else {
+            piece.classList.remove('on'); void piece.getBoundingClientRect();
+            pieceP.setAttribute('fill', col); pieceS.style.transform = 'scale(1)'; piece.classList.add('on');
+        }
+        burning = true; t0 = performance.now();
+        markActive(i);
+        infoEl.innerHTML = '<h3>' + h(t.name) + '</h3>' + (t.note ? '<p>' + h(t.note) + '</p>' : '') + '<div class="lab-bar"><i id="lab-bar-i"></i></div>';
+        barI = $('lab-bar-i');
+        statusEl.textContent = 'يتصاعد الدخان… استمتع بالرائحة';
+    }
+    function finish() {
+        burning = false; markActive(-1);
+        if (mk) mk.hidePiece(); else piece.classList.remove('on');
+        if (barI) barI.style.width = '100%';
+        statusEl.textContent = 'انتهى البخور — جرّب صنفاً آخر';
+    }
+    chipsEl.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('.lab-chip');
+        if (b) burn(parseInt(b.getAttribute('data-i'), 10));
+    });
+
+    function state() {
+        if (burning) {
+            var now = performance.now(), p = Math.min(1, (now - t0) / DUR), s = 1 - 0.8 * p;
+            if (mk) mk.setPieceScale(s); else pieceS.style.transform = 'scale(' + s + ')';
+            if (barI) barI.style.width = (p * 100) + '%';
+            if (p >= 1) finish();
+            else return { rate: Math.min(1, (now - t0) / 1400) * (1 - 0.75 * p * p), alpha: 0.1, tint: TINTS[cur % TINTS.length] };
+        }
+        if (lit) return { rate: 0.06, alpha: 0.05, tint: [200, 198, 192] };
+        if (placed) return { rate: 0.04, alpha: 0.04, tint: [190, 188, 182] };
+        return { rate: 0, alpha: 0, tint: [200, 198, 192] };
+    }
+    var smoke = makeSmoke({
+        canvas: 'lab-smoke', anchor: 'lab-mk', originY: 0.28, lifeScale: 0.7, state: state,
+        origin: function () { return mk ? mk.origin() : null; }
+    });
+    withThree(function (ok) {
+        mk = ok ? createMabkhara(THREE, $('lab-3d'), { glow: 0, coals: false, spin: 0.17 }) : null;
+        if (!mk) { box.classList.add('fb'); return; }
+        box.classList.add('gl'); mk.start();
+        if (smoke) smoke.restart();
+    });
+
+    /* ----- إعادة ----- */
+    $('lab-reset').addEventListener('click', function () {
+        clearTimeout(heatTimer);
+        placed = lit = burning = false; cur = -1; dx = dy = 0;
+        puck.classList.remove('gone'); puck.style.transform = '';
+        if (mk) { mk.showCoals(false); mk.setGlow(0, 0); mk.hidePiece(); }
+        else { coal.classList.remove('on'); glow.classList.remove('on', 'lit'); piece.classList.remove('on'); }
+        chipsEl.classList.add('locked'); markActive(-1); setStep(1);
+        hintEl.textContent = 'اسحب الفحمة إلى المبخرة (أو اضغط عليها)';
+        statusEl.textContent = 'ابدأ بوضع الفحمة على المبخرة';
+        infoEl.textContent = 'اختر صنفاً بعد أن يشتعل الفحم.';
+    });
+
+    /* ----- الأصناف: من جدول المنتجات، وإلا القائمة الاحتياطية ----- */
+    setTypes(FALLBACK);
+    document.addEventListener('DOMContentLoaded', function () {
+        if (!window.supabase) return;
+        try {
+            var sb = window.supabase.createClient(
+                'https://ulaeuhltcsbvceaklobu.supabase.co',
+                'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVsYWV1aGx0Y3NidmNlYWtsb2J1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1MjU1NjEsImV4cCI6MjA5NDEwMTU2MX0.ixR5qANmq5GPE9E6tQZfekyIT5t9zZ3Yuy9euOKeyEY'
+            );
+            sb.from('products').select('name,note,category').eq('in_stock', true)
+                .in('category', ['oud', 'natural']).order('sort_order', { ascending: true }).limit(14)
+                .then(function (r) {
+                    if (r && Array.isArray(r.data) && r.data.length && cur === -1) setTypes(r.data);
+                })
+                .catch(function () {});
+        } catch (e) {}
+    });
+})();
+</script>
 </body>
+</html>
 </html>
