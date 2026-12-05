@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta name="theme-color" content="#2c0d0f">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>تسجيل الدخول | بخورنا — حسابك في متجر البخور</title>
     <meta name="description" content="سجّل دخولك لحسابك في بخورنا لمتابعة طلباتك من العود والبخور الفاخر.">
@@ -10,233 +11,139 @@
     <meta property="og:title" content="حسابي | بخورنا">
     <meta property="og:site_name" content="بخورنا">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-  :root {
-    --dark:   #1a1208;
-    --dark-2: #211a0c;
-    --gold:   #c9a84c;
-    --gold-2: #e8c96a;
-    --cream:  #f5ead6;
-    --cream-2:rgba(245,234,214,0.65);
-    --red:    #ff6b6b;
-    --green:  #25D366;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    background: var(--dark);
-    color: var(--cream);
-    font-family: 'Cairo', sans-serif;
+/* =====================================================
+   بخورنا — الهوية البصرية
+   مأخوذة من الشعار: خط سميك موحّد السُّمك، نهايات مقطوعة بزاوية،
+   ولونان فقط: ذهبي #c8a848 وذهبي غامق #886828 في «وصلات» القطع.
+   الأرضية: عنّابي دافئ (لون الجمر الخامد) ليسطع الذهب عليه.
+===================================================== */
+:root {
+    --ox-900: #1d0709;
+    --ox-800: #2c0d0f;
+    --ox-700: #3d1316;
+    --ox-600: #531b1d;
+    --gold: #c8a848;
+    --gold-deep: #886828;
+    --gold-hi: #e7cf82;
+    --gold-ink: #6b4f1d;
+    --cream: #f4ead2;
+    --cream-2: #e9dcbb;
+    --ink: #2c0d0f;
+    --ember: #ff6a2b;
+    --wa: #25D366;
+    --t1: #f4ead2;
+    --t2: rgba(244,234,210,0.8);
+    --t3: rgba(244,234,210,0.62);
+    --line: rgba(200,168,72,0.22);
+    --line-2: rgba(200,168,72,0.5);
+    --f-display: 'Baloo Bhaijaan 2', 'Cairo', 'Tajawal', 'Segoe UI', sans-serif;
+    --f-body: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+    --gut: 24px;
+    --nav-h: 68px;
+    --pattern: linear-gradient(transparent, transparent);
+    /* أسماء قديمة تستخدمها السلة */
+    --coal: var(--ox-800); --coal-2: var(--ox-700); --ash: var(--ox-600);
+    --resin: var(--gold); --resin-hi: var(--gold-hi); --bone: var(--cream);
+    --smoke: var(--t2); --smoke-2: var(--t3);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body {
+    font-family: var(--f-body);
+    background: var(--ox-800);
+    color: var(--t1);
+    line-height: 1.8;
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 24px 16px;
-  }
-
-  /* Card */
-  .auth-card {
-    width: 100%; max-width: 420px;
-    background: var(--dark-2);
-    border: 1px solid rgba(201,168,76,0.18);
-    border-radius: 22px;
-    padding: 36px 28px;
-    animation: fadeUp 0.4s ease both;
-  }
-  @keyframes fadeUp {
-    from { opacity:0; transform:translateY(16px); }
-    to   { opacity:1; transform:translateY(0); }
-  }
-
-.logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    height: 48px;                 /* ارتفاع ثابت */
-    margin-bottom: 12px;
-    overflow: hidden;             /* يمنع أي تجاوز */
+    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
 }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font-family: inherit; }
+body::after { content: ''; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 800; }
+:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+.wrap { width: min(1200px, calc(100% - 2 * var(--gut))); margin-inline: auto; }
 
-.logo-img {
-    height: 100%;
-    max-height: 48px;
-    max-width: 100%;              /* لن يتجاوز عرض البطاقة */
-    width: auto;
-    object-fit: contain;
-    display: block;
-}
+/* علامة القطع: شريط ذهبي بنهايات مائلة ووصلة غامقة، مثل الشعار */
+.cut { display: flex; gap: 4px; height: 12px; width: var(--w, 92px); flex-shrink: 0; }
+.cut::before { content: ''; flex: 1; background: var(--gold); clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 9px 100%); }
+.cut::after { content: ''; width: 24px; background: var(--gold-deep); clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%); }
 
-/* يمكن إضافة هامش سفلي إضافي للشعار داخل profile-view */
-.logo-sm {
-    margin-bottom: 16px;
-}
-  /* Tabs */
-  .tabs {
-    display: flex;
-    background: rgba(201,168,76,0.06);
-    border-radius: 10px;
-    padding: 4px;
-    margin-bottom: 24px;
-  }
-  .tab-btn {
-    flex: 1; padding: 9px;
-    border: none; background: transparent;
-    color: var(--cream-2);
-    font-family: 'Cairo', sans-serif;
-    font-size: 0.9rem; font-weight: 600;
-    border-radius: 8px; cursor: pointer;
-    transition: all 0.2s;
-  }
-  .tab-btn.active {
-    background: var(--gold);
-    color: var(--dark);
-  }
 
-  /* Form */
-  .form-group { margin-bottom: 16px; }
-  .form-label {
-    display: block;
-    font-size: 0.82rem;
-    color: var(--cream-2);
-    margin-bottom: 7px;
-  }
-  .form-input {
-    width: 100%;
-    background: var(--dark);
-    border: 1px solid rgba(201,168,76,0.22);
-    border-radius: 10px;
-    color: var(--cream);
-    padding: 13px 16px;
-    font-family: 'Cairo', sans-serif;
-    font-size: 0.95rem;
-    direction: ltr;
-    text-align: right;
-    transition: border-color 0.2s;
-  }
-  .form-input:focus { outline: none; border-color: var(--gold); }
-  .form-input.error { border-color: var(--red); }
+/* ===== صفحة الحساب ===== */
+body { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 16px; position: relative; isolation: isolate; background: radial-gradient(70% 55% at 50% 0%, rgba(255,106,43,0.15), transparent 70%), var(--ox-800); }
+.auth-card { position: relative; width: 100%; max-width: 440px; background: var(--ox-700); padding: 38px 28px 32px; clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%); animation: fadeUp .4s ease both; }
+.auth-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-hi)); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.logo { display: flex; align-items: center; justify-content: center; text-decoration: none; height: 62px; margin-bottom: 6px; overflow: hidden; font-family: var(--f-display); font-size: 2rem; color: var(--gold); }
+.logo-img { height: 100%; max-height: 62px; max-width: 100%; width: auto; object-fit: contain; display: block; }
+.logo-sm { display: none; }
+.logo-sub { display: flex; align-items: center; justify-content: center; gap: 12px; text-align: center; font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; color: var(--cream); margin-bottom: 24px; }
+.logo-sub::before, .logo-sub::after { content: ''; width: 34px; height: 8px; background: var(--gold); clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 6px 100%); }
+.logo-sub::after { background: var(--gold-deep); }
 
-  /* Submit btn */
-  .submit-btn {
-    width: 100%;
-    background: var(--gold);
-    color: var(--dark);
-    border: none;
-    border-radius: 12px;
-    padding: 14px;
-    font-family: 'Cairo', sans-serif;
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 8px;
-    transition: all 0.2s;
-  }
-  .submit-btn:hover { background: var(--gold-2); transform: translateY(-1px); }
-  .submit-btn:disabled { background: #444; color: #888; cursor: not-allowed; transform: none; }
+.tabs { display: flex; gap: 6px; background: var(--ox-900); padding: 5px; margin-bottom: 24px; }
+.tab-btn { position: relative; isolation: isolate; flex: 1; padding: 10px; border: 0; background: transparent; color: var(--t3); font-family: var(--f-body); font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: color .2s; }
+.tab-btn::before { content: ''; position: absolute; inset: 0; z-index: -1; transform: skewX(-12deg); background: transparent; transition: background .2s; }
+.tab-btn:hover { color: var(--cream); }
+.tab-btn.active { color: var(--ox-800); }
+.tab-btn.active::before { background: var(--gold); }
 
-  /* Messages */
-  .alert {
-    padding: 12px 16px;
-    border-radius: 10px;
-    font-size: 0.85rem;
-    margin-top: 14px;
-    display: none;
-    text-align: center;
-  }
-  .alert.show { display: block; }
-  .alert-success { background: rgba(37,211,102,0.12); border: 1px solid rgba(37,211,102,0.3); color: var(--green); }
-  .alert-error   { background: rgba(255,107,107,0.12); border: 1px solid rgba(255,107,107,0.3); color: var(--red); }
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--t2); margin-bottom: 7px; }
+.form-input { width: 100%; background: var(--ox-900); border: 1px solid var(--line-2); border-bottom: 2px solid var(--gold-deep); color: var(--cream); padding: 13px 16px; font-family: var(--f-body); font-size: 1rem; direction: ltr; text-align: right; transition: border-color .2s, background .2s; }
+.form-input::placeholder { color: rgba(244,234,210,0.32); }
+.form-input:focus { outline: none; border-color: var(--gold-hi); background: #170507; }
+.form-input.error { border-color: #ff6b6b; }
 
-  /* Divider */
-  .divider {
-    text-align: center;
-    color: var(--cream-2);
-    font-size: 0.8rem;
-    margin: 20px 0 16px;
-    position: relative;
-  }
-  .divider::before, .divider::after {
-    content: '';
-    position: absolute;
-    top: 50%; width: 38%;
-    height: 1px;
-    background: rgba(201,168,76,0.12);
-  }
-  .divider::before { right: 0; }
-  .divider::after  { left: 0; }
+.submit-btn { position: relative; isolation: isolate; width: 100%; border: 0; background: none; color: var(--ox-800); padding: 14px; font-family: var(--f-body); font-size: 1.05rem; font-weight: 700; cursor: pointer; margin-top: 8px; }
+.submit-btn::before { content: ''; position: absolute; inset: 0 8px; z-index: -1; background: var(--gold); transform: skewX(-12deg); transition: background .2s; }
+.submit-btn:hover::before { background: var(--gold-hi); }
+.submit-btn:disabled { color: #aaa; cursor: not-allowed; }
+.submit-btn:disabled::before { background: #4a3a3a; }
 
-  /* Back link */
-  .back-link {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 0.85rem;
-    color: var(--cream-2);
-  }
-  .back-link a { color: var(--gold); text-decoration: none; font-weight: 700; }
+.alert { padding: 12px 16px; font-size: 0.9rem; margin-top: 14px; display: none; text-align: center; border: 1px solid; }
+.alert.show { display: block; }
+.alert-success { background: rgba(37,211,102,0.12); border-color: rgba(37,211,102,0.4); color: #5ee597; }
+.alert-error { background: rgba(255,107,107,0.12); border-color: rgba(255,107,107,0.4); color: #ff9a9a; }
 
-  /* Profile section (shown after login) */
-  .profile-view { display: none; }
-  .profile-view.visible { display: block; }
-  .auth-form.hidden { display: none; }
+.divider { text-align: center; color: var(--t3); font-size: 0.85rem; margin: 22px 0 16px; position: relative; }
+.divider::before, .divider::after { content: ''; position: absolute; top: 50%; width: 38%; height: 1px; background: var(--line-2); }
+.divider::before { right: 0; } .divider::after { left: 0; }
+.back-link { text-align: center; margin-top: 20px; font-size: 0.92rem; color: var(--t2); }
+.back-link a { color: var(--gold-hi); text-decoration: none; font-weight: 700; }
+.back-link a:hover { text-decoration: underline; }
 
-  .profile-email {
-    text-align: center;
-    background: rgba(201,168,76,0.08);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 20px;
-  }
-  .profile-email .p-label { font-size: 0.78rem; color: var(--cream-2); margin-bottom: 4px; }
-  .profile-email .p-value { font-size: 0.95rem; font-weight: 700; color: var(--gold); direction: ltr; }
-
-  .orders-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 12px; }
-  .order-item {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 12px 14px;
-    background: var(--dark);
-    border: 1px solid rgba(201,168,76,0.1);
-    border-radius: 10px;
-    margin-bottom: 8px;
-    text-decoration: none;
-    color: var(--cream);
-    transition: border-color 0.2s;
-  }
-  .order-item:hover { border-color: rgba(201,168,76,0.3); }
-  .order-item-num { font-weight: 700; font-size: 0.9rem; }
-  .order-item-info { font-size: 0.78rem; color: var(--cream-2); margin-top: 2px; }
-  .order-item-total { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
-
-  .status-pill {
-    display: inline-block;
-    padding: 2px 10px; border-radius: 10px;
-    font-size: 0.72rem; font-weight: 700;
-  }
-  .s-new       { background: rgba(201,168,76,0.15); color: var(--gold); }
-  .s-confirmed { background: rgba(59,130,246,0.15); color: #60a5fa; }
-  .s-delivered { background: rgba(37,211,102,0.15); color: var(--green); }
-  .s-cancelled { background: rgba(255,107,107,0.15); color: var(--red); }
-
-  .empty-orders { text-align: center; color: var(--cream-2); font-size: 0.88rem; padding: 24px 0; }
-
-  .logout-btn {
-    width: 100%;
-    background: transparent;
-    border: 1px solid rgba(255,107,107,0.3);
-    color: var(--red);
-    border-radius: 10px;
-    padding: 11px;
-    font-family: 'Cairo', sans-serif;
-    font-size: 0.88rem;
-    cursor: pointer;
-    margin-top: 16px;
-    transition: background 0.2s;
-  }
-  .logout-btn:hover { background: rgba(255,107,107,0.08); }
-
-  .loading-orders { text-align: center; color: var(--cream-2); padding: 20px; font-size: 0.85rem; }
+.profile-view { display: none; }
+.profile-view.visible { display: block; }
+.auth-form.hidden { display: none; }
+.profile-email { text-align: center; background: rgba(200,168,72,0.09); border: 1px solid var(--line); padding: 16px; margin-bottom: 22px; }
+.profile-email .p-label { font-size: 0.82rem; color: var(--t3); margin-bottom: 4px; }
+.profile-email .p-value { font-size: 1rem; font-weight: 700; color: var(--gold); direction: ltr; word-break: break-all; }
+.orders-title { display: flex; align-items: center; gap: 8px; font-family: var(--f-display); font-size: 1.2rem; font-weight: 800; margin-bottom: 12px; color: var(--cream); }
+.orders-title svg { color: var(--gold); }
+.order-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 16px; background: var(--ox-900); border: 1px solid var(--line); border-inline-start: 3px solid var(--gold-deep); margin-bottom: 8px; text-decoration: none; color: var(--cream); transition: border-color .2s, transform .2s; }
+.order-item:hover { border-color: var(--gold); transform: translateX(-3px); }
+.order-item-num { font-family: var(--f-display); font-weight: 800; font-size: 1.1rem; direction: ltr; text-align: right; }
+.order-item-info { font-size: 0.82rem; color: var(--t3); margin-top: 2px; }
+.order-item-total { color: var(--gold); font-family: var(--f-display); font-weight: 800; font-size: 1.1rem; }
+.status-pill { position: relative; isolation: isolate; display: inline-block; padding: 2px 14px; font-size: 0.76rem; font-weight: 700; }
+.status-pill::before { content: ''; position: absolute; inset: 0; z-index: -1; transform: skewX(-12deg); background: var(--bg); }
+.s-new { color: var(--gold-hi); --bg: rgba(200,168,72,0.18); }
+.s-confirmed { color: #7db4ff; --bg: rgba(59,130,246,0.18); }
+.s-delivered { color: #4be08a; --bg: rgba(37,211,102,0.16); }
+.s-cancelled { color: #ff8a8a; --bg: rgba(255,107,107,0.16); }
+.empty-orders { text-align: center; color: var(--t3); font-size: 0.92rem; padding: 24px 0; }
+.logout-btn { width: 100%; background: transparent; border: 1px solid rgba(255,107,107,0.4); color: #ff8a8a; padding: 11px; font-family: var(--f-body); font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 16px; transition: background .2s; }
+.logout-btn:hover { background: rgba(255,107,107,0.1); }
+.loading-orders { text-align: center; color: var(--t3); padding: 20px; font-size: 0.9rem; }
 </style>
 </head>
 <body>
@@ -311,7 +218,7 @@
       <div class="p-value" id="p-email"></div>
     </div>
 
-    <div class="orders-title">📦 طلباتك</div>
+    <div class="orders-title"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg>طلباتك</div>
     <div id="orders-list"><div class="loading-orders">جارٍ التحميل...</div></div>
 
     <button class="logout-btn" onclick="doLogout()">تسجيل الخروج</button>
@@ -340,6 +247,8 @@ _sb.auth.onAuthStateChange(function(event, session) {
   if (session) showProfile(session.user);
   else showAuthForm();
 });
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
 function switchTab(tab) {
   document.getElementById('form-login').style.display    = tab === 'login'    ? '' : 'none';
@@ -393,7 +302,7 @@ async function doRegister() {
     var msg = error.message.includes('already') ? 'هذا الإيميل مسجّل مسبقاً' : error.message;
     errEl.textContent = msg; errEl.classList.add('show');
   } else {
-    sucEl.textContent = '✅ تم إنشاء حسابك! تحقق من بريدك الإلكتروني للتأكيد.';
+    sucEl.textContent = 'تم إنشاء حسابك! تحقق من بريدك الإلكتروني للتأكيد.';
     sucEl.classList.add('show');
     errEl.className = 'alert alert-error';
   }
@@ -440,12 +349,12 @@ async function loadOrders(email) {
     var d = new Date(o.created_at);
     var dateStr = d.toLocaleDateString('ar-SA', { month:'short', day:'numeric' });
     var st = o.status || 'new';
-    return '<a href="track.html?order=' + o.order_number + '" class="order-item">'
-      + '<div><div class="order-item-num">#' + o.order_number + '</div>'
-      + '<div class="order-item-info">' + dateStr + (o.neighborhood ? ' · ' + o.neighborhood : '') + '</div></div>'
+    return '<a href="track.html?order=' + encodeURIComponent(o.order_number) + '" class="order-item">'
+      + '<div><div class="order-item-num">#' + esc(o.order_number) + '</div>'
+      + '<div class="order-item-info">' + dateStr + (o.neighborhood ? ' · ' + esc(o.neighborhood) : '') + '</div></div>'
       + '<div style="text-align:left">'
-      + '<div class="order-item-total">' + o.total + ' ر.س</div>'
-      + '<div style="margin-top:4px"><span class="status-pill ' + (STATUS_CLS[st]||'s-new') + '">' + (STATUS_LABEL[st]||st) + '</span></div>'
+      + '<div class="order-item-total">' + esc(o.total) + ' ر.س</div>'
+      + '<div style="margin-top:4px"><span class="status-pill ' + (STATUS_CLS[st]||'s-new') + '">' + esc(STATUS_LABEL[st]||st) + '</span></div>'
       + '</div></a>';
   }).join('');
 }
