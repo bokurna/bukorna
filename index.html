@@ -450,9 +450,29 @@ footer { background: var(--ox-900); border-top: 1px solid var(--line); padding: 
 .scene.has3d::after { display: none; }
 .stage-smoke { z-index: 3; }
 
+/* لا نُظهر المبخرة المسطّحة أثناء تحميل الثلاثية الأبعاد */
+.mab-wait .scene-censer, .mab-wait .stage-scene > .stage-tilt { visibility: hidden; }
+.scene-3d { opacity: 0; transition: opacity .7s ease; }
+.scene.has3d .scene-3d, .stage.has3d .scene-3d { opacity: 1; }
+.scene-3d { display: block; pointer-events: none; }
+.scene.has3d .scene-3d, .stage.has3d .scene-3d { pointer-events: auto; }
+
     </style>
 </head>
 <body>
+<script>
+/* إخفاء المبخرة المسطّحة (البديلة) حتى نعرف هل ستعمل المبخرة ثلاثية الأبعاد */
+(function () {
+    var d = document.documentElement, ok = false;
+    try { var c = document.createElement('canvas'); ok = !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) {}
+    if (!ok) return;
+    d.classList.add('mab-wait');
+    function giveUp() { d.classList.remove('mab-wait'); }
+    window.addEventListener('mab-ready', function () { setTimeout(giveUp, 600); });
+    setTimeout(function () { if (!window.MabHero) giveUp(); }, 9000);
+    window.addEventListener('mab-failed', giveUp);
+})();
+</script>
 <div class="banner">التوصيل مجاني الأن!</div>
 
 <header class="site-nav">
@@ -1530,7 +1550,7 @@ try {
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     mount('hero-3d', 'hero-anchor', { level: 0.6, coals: true, yaw: 0.6 }, 'MabHero');
     mount('stage-3d', 'stage-anchor', { level: 0, coals: false, yaw: 0.6, ty: 2.1 }, 'MabStage');
-} catch (err) { console.warn('mabkhara 3D unavailable', err); }
+} catch (err) { console.warn('mabkhara 3D unavailable', err); window.dispatchEvent(new Event('mab-failed')); }
 
 </script>
 <script>
